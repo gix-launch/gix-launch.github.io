@@ -54,3 +54,20 @@ test("past cohort outcomes and testimonials have the fields the page renders", (
   for (const o of alumni.outcomes) assert.ok(o.cohort && o.title && o.text, "outcome has cohort, title, text");
   for (const t of alumni.testimonials) assert.ok(t.quote && t.name, "testimonial has quote and name");
 });
+
+test("leveled rubrics add up to the assignment points and order levels from high to low", () => {
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../assets/js/assignments.js"), "utf8"), sandbox);
+  const leveled = sandbox.window.CAPSTONE_ASSIGNMENTS.filter((a) => a.rubric && a.rubric.criteria.every((c) => c.levels));
+  assert.ok(leveled.length > 0);
+  for (const a of leveled) {
+    const total = a.rubric.criteria.reduce((sum, c) => sum + c.points, 0);
+    assert.equal(total, a.points, `${a.title}: rubric totals ${total}`);
+    for (const c of a.rubric.criteria) {
+      const pts = Array.from(c.levels, (l) => l.points);
+      assert.equal(pts[0], c.points, `${a.title} / ${c.name}: top level`);
+      assert.deepEqual([...pts].sort((x, y) => y - x), pts, `${a.title} / ${c.name}: level order`);
+      for (const l of c.levels) assert.ok(l.label && l.text, `${a.title} / ${c.name}: level text`);
+    }
+  }
+});

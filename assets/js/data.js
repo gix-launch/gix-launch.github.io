@@ -16,7 +16,8 @@ window.CAPSTONE = Object.freeze({
   dates: "October 2026 – March 2027",
   headline: "Launch Studio I & II",
   tagline: "Student teams investigate a problem, define a product, and build and test a working prototype.",
-  tentativeNote: "Winter 2027 dates are tentative, projected from the Winter 2026 schedule. Confirmed dates will be posted here.",
+  // Shown wherever an item has `tentative: true` (none at the moment).
+  tentativeNote: "Some dates are tentative. Confirmed dates will be posted here.",
 
   // Each quarter's last week is finals week. `start` must be a Monday.
   // Autumn runs 12 weeks: instruction starts mid-week (Sep 30) and finals week is Dec 14–18.
@@ -42,14 +43,14 @@ window.CAPSTONE = Object.freeze({
       detail: "Teams present the problem, user, and market, plus their research plan in progress." },
     { date: "2026-12-14", time: "10:30 am – 2 pm", title: "End of Autumn Quarter Presentation", assignment: "techin-540-final-presentation", sponsor: "Optional",
       detail: "Research findings, the MVP definition, and the launch strategy, discussed with instructors and sponsors. Sponsors may join virtually; the presentation schedule is coming soon." },
-    { date: "2027-01-13", title: "Integration review", assignment: "gate-7", sponsor: "Optional", tentative: true,
-      detail: "Subsystem map, each student's Minimum Working System, and a first-pass integration plan." },
-    { date: "2027-02-04", title: "Winter mid-quarter review", assignment: "techin-542-mid-quarter-presentation", sponsor: "Optional", tentative: true,
-      detail: "Architecture, working subsystems, and early integration, with a live demo and poster." },
-    { date: "2027-02-10", title: "Working-system demo", assignment: "gate-11", sponsor: "Optional", tentative: true,
+    { date: "2027-01-13", title: "Architecture review", assignment: "gate-7", sponsor: "Optional",
+      detail: "System and interface map, plus a first working proof: a thin end-to-end walking skeleton or high-risk technical spikes." },
+    { date: "2027-02-04", title: "Winter mid-quarter review", assignment: "techin-542-mid-quarter-presentation", sponsor: "Optional",
+      detail: "Architecture, the first working proof, and critical interface integration, with a live demo and poster." },
+    { date: "2027-02-10", title: "Working-system demo", assignment: "gate-9", sponsor: "Optional",
       detail: "Alpha system: one complete path from input to output, with the components working together." },
-    { date: "2027-02-17", title: "Field validation", assignment: "gate-13", sponsor: "Optional", tentative: true,
-      detail: "Teams validate the system with domain experts, industry partners, or real users." },
+    { date: "2027-02-17", title: "Field validation", assignment: "gate-10", sponsor: "Optional",
+      detail: "Teams stress-test the system and validate it with real users or stakeholders outside the classroom." },
     // `demoDay: true` drives the countdown on the Overview page.
     { date: "2027-03-16", title: "Final Launch Showcase", assignment: "techin-542-final-presentation", sponsor: "Required", demoDay: true,
       detail: "Final industry-style review, followed by the transfer of project deliverables to the sponsor: the project archive and six-month launch plan." },
@@ -97,7 +98,7 @@ window.CAPSTONE = Object.freeze({
   ],
 
   alphaDemo: {
-    gate: "gate-11",
+    gate: "gate-9",
     lead: "The team demonstrates one complete path from input to output, with the components working together.",
     points: [
       { title: "Early, testable work", text: "This alpha version may be slow, fragile, or partly manual. Manual steps must be identified. It is not expected to be polished or production-ready." },
@@ -265,12 +266,11 @@ window.CAPSTONE = Object.freeze({
   // sponsors can email their answers to `contact` (a key into contacts.people) instead.
   feedback: {
     // Check-in windows: when the program asks sponsors for the twice-per-quarter rating. Each follows a review.
-    // Winter windows are projected like the winter milestones; update them with the Winter 2027 schedule.
     windows: [
       { quarter: "autumn", label: "Autumn check-in 1", opens: "2026-11-12", closes: "2026-11-20", after: "Autumn mid-term review" },
       { quarter: "autumn", label: "Autumn check-in 2", opens: "2026-12-14", closes: "2026-12-22", after: "End of Autumn Quarter Presentation" },
-      { quarter: "winter", label: "Winter check-in 1", opens: "2027-02-04", closes: "2027-02-12", after: "Winter mid-quarter review", tentative: true },
-      { quarter: "winter", label: "Winter check-in 2", opens: "2027-03-08", closes: "2027-03-19", after: "Final Launch Showcase", tentative: true },
+      { quarter: "winter", label: "Winter check-in 1", opens: "2027-02-04", closes: "2027-02-12", after: "Winter mid-quarter review" },
+      { quarter: "winter", label: "Winter check-in 2", opens: "2027-03-08", closes: "2027-03-19", after: "Final Launch Showcase" },
     ],
     endpoint: "https://script.google.com/macros/s/AKfycbzARrJGxOMFfNQQTohzy6PStIptTAyRQTpeYLb60uaeNW9SvbJk0WTJS7VI7xnwkrKGkg/exec",
     contact: "luyao",

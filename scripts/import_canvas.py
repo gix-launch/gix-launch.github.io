@@ -17,31 +17,29 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+from draft_rubrics import DRAFT_RUBRICS
+
 NS = {"c": "http://canvas.instructure.com/xsd/cccv1p0"}
 PACIFIC = ZoneInfo("America/Los_Angeles")
 OUT_PATH = "assets/js/assignments.js"
 
-# Each export: folder, course code, quarter id, and a day shift for exports from a previous year.
-# Launch II was exported from Winter 2026; shifting 364 days (52 weeks) keeps weekdays for Winter 2027.
+# Each export: folder, course code, quarter id, and a day shift for exports from a previous year
+# (e.g. 364 days = 52 weeks keeps weekdays). Both exports are for 2026–27, so no shift.
 COURSES = [
     {"folder": "ref/launch I", "course": "TECHIN 540", "quarter": "autumn", "shift_days": 0},
-    {"folder": "ref/launch II", "course": "TECHIN 542", "quarter": "winter", "shift_days": 364},
+    {"folder": "ref/launch II", "course": "TECHIN 542", "quarter": "winter", "shift_days": 0},
 ]
 
 # Short, sponsor-facing summaries where the export has no single "dominant question".
 SUMMARY_OVERRIDES = {
-    "gate 7": "Map the full system into subsystems; each student builds and demos a Minimum Working System that de-risks a real product assumption.",
-    "gate 8": "Each student usability-tests an early subsystem with real users before integration, and uses the evidence to reorder the build.",
-    "gate 9": "Connect working subsystems, run integration tests with real data flowing between them, and plan full integration.",
-    "gate 10": "Health check: most subsystems working, at least one partial integration demonstrated, and a two-week plan to finish.",
-    "gate 11": "Alpha system: one complete, real end-to-end path from input to output. It may be slow, fragile, or partly manual.",
-    "gate 12": "Show the end-to-end system works repeatedly under realistic conditions, and document where and why it breaks.",
-    "gate 13": "Validate the end-to-end system with domain experts, industry partners, or real users: does it make sense outside the classroom?",
-    "gate 14": "Turn validation evidence into action: decide what to fix, mitigate, or accept, and implement at least three changes.",
-    "gate 15": "Beta system: stable, predictable, and demo-ready, with stability tests, failure modes, and recovery documented.",
+    "gate 7": "Map the system into subsystems and interfaces, and ship a first working proof (a thin end-to-end walking skeleton or high-risk technical spikes).",
+    "gate 8": "Connect the riskiest subsystem interface with live data flowing across it, and test the riskiest user-facing assumption with real participants.",
+    "gate 9": "Alpha system: one complete, real end-to-end path for a primary use case. It may be slow, unpolished, or partly manual.",
+    "gate 10": "Stress-test the Alpha system for repeatability and failure modes, and validate it with real users or stakeholders outside the classroom.",
+    "gate 11": "Beta feature freeze: implement evidence-based fixes, show the core workflow runs cleanly back to back, and test demo-day fallbacks.",
     "TECHIN 540 mid-term presentation": "Product review on the problem, user, and market (Gates 1–3) plus the research plan in progress.",
     "TECHIN 540 final presentation": "Product review on research findings, the MVP, and the launch strategy (Gates 4–6), presented to instructors and sponsors. Optional virtual sponsor attendance — presentation schedule coming soon.",
-    "TECHIN 542 mid-quarter presentation": "System review of architecture, Minimum Working Systems, and early integration (Gates 7–9), with a live demo.",
+    "TECHIN 542 mid-quarter presentation": "System review of architecture, the first working proof, and critical interface integration (Gates 7–8), with a live demo.",
     "TECHIN 542 final presentation": "Professional execution and readiness review of the built and tested system with instructors, stakeholders, and program leadership.",
 }
 
@@ -54,24 +52,18 @@ TITLE_OVERRIDES = {
 FORMAT_OVERRIDES = {
     "TECHIN 540 mid-term presentation": "10-minute presentation with ongoing Q&A",
     "TECHIN 540 final presentation": "20-minute presentation with Q&A; sponsors may join virtually",
-    "TECHIN 542 mid-quarter presentation": "12 minutes including demo and Q&A; poster required",
+    "TECHIN 542 mid-quarter presentation": "10 minutes including demo and Q&A; poster required",
     "TECHIN 542 final presentation": "15 minutes including Q&A; slides locked the night before",
 }
 
 # Concise deliverables where the export mixes them with logistics or internal links (never publish those).
 DELIVERABLE_OVERRIDES = {
-    "gate 13": [
-        "Stakeholder activities led by each team member, with video evidence",
-        "Stakeholder feedback summary",
-        "At least two evidence-backed gaps observed by each student",
-        "Risk assessment for launch / demo",
-    ],
     "TECHIN 542 mid-quarter presentation": [
         "Problem context and target user",
-        "System overview and architecture (subsystems and integrations)",
-        "Minimum Working Systems",
-        "Early integration efforts, testing, and evidence",
-        "Unknowns, risks, and next-step plan",
+        "System overview and architecture (subsystems, key interfaces, and leads)",
+        "Early working proof and early user-validation insights",
+        "Critical interface integration test results and evidence",
+        "Path to the Gate 9 Alpha system",
     ],
     "TECHIN 542 final presentation": [
         "Industry-style product and system review following the course slide template",
@@ -90,7 +82,8 @@ CRITERION_NAME_FIXES = {
 
 # Presentations happen in class; gates are due at the stated time.
 PRESENTATION_DATE_OVERRIDES = {
-    # Final slides are due 11:59 pm the day before the TECHIN 542 final presentation.
+    # Posters and final slides are due 11:59 pm the day before the TECHIN 542 presentations.
+    "TECHIN 542 mid-quarter presentation": 1,
     "TECHIN 542 final presentation": 1,
 }
 
@@ -132,6 +125,9 @@ def extract_deliverables(body: str) -> list[str]:
     if not sec:  # e.g. two-stage gates without a "Key Deliverables" heading
         sec = section(body, r"^", end)
         stages = [strip_tags(h) for h in re.findall(r"<h[34][^>]*>(.*?)</h[34]>", sec, re.S)]
+        numbered = [h for h in stages if re.match(r"^\d+\.", h)]
+        if numbered:  # e.g. "1. System & Interface Map (1–2 slides)" -> "System & Interface Map"
+            return [re.sub(r"\s*\([^)]*\)$", "", re.sub(r"^\d+\.\s*", "", h)) for h in numbered]
         return [h for h in stages if h and not h.lower().startswith(("guiding", "how this"))]
     headings = [strip_tags(h) for h in re.findall(r"<h[2-5][^>]*>(.*?)</h[2-5]>", sec, re.S)]
     numbered = [re.sub(r"^\d+\.\s*", "", h) for h in headings if re.match(r"^\d+\.", h)]
@@ -208,7 +204,10 @@ def import_course(cfg: dict) -> list[dict]:
         gate_no = re.match(r"Gate (\d+)", title, re.I)
         key = f"gate {gate_no.group(1)}" if is_gate and gate_no else f"{cfg['course']} {title.lower()}"
         due = to_pacific(due_raw, cfg["shift_days"] + PRESENTATION_DATE_OVERRIDES.get(key, 0))
-        rubric = rubrics.get(text_of(root, "rubric_identifierref")) or extract_table_rubric(body)
+        if key in DRAFT_RUBRICS:  # written from the instructions; replaces any rubric attached in Canvas
+            rubric = {"criteria": DRAFT_RUBRICS[key], "bands": ""}
+        else:
+            rubric = rubrics.get(text_of(root, "rubric_identifierref")) or extract_table_rubric(body)
         out.append({
             "id": ("gate-" + gate_no.group(1)) if is_gate and gate_no else re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-"),
             "course": cfg["course"],
@@ -233,6 +232,11 @@ def main() -> None:
     if not all(os.path.isdir(c["folder"]) for c in COURSES):
         sys.exit("Run from the repo root; expected Canvas exports in ref/launch I and ref/launch II.")
     items = sorted((a for c in COURSES for a in import_course(c)), key=lambda a: (a["due"], a["type"], a["number"] or 0))
+    mismatched = [f'{a["title"]} ({sum(c["points"] for c in a["rubric"]["criteria"])} of {a["points"]})'
+                  for a in items if a["rubric"] and a["rubric"]["criteria"][0].get("levels")
+                  and sum(c["points"] for c in a["rubric"]["criteria"]) != a["points"]]
+    if mismatched:
+        print("Warning: rubric points do not add up for:", ", ".join(mismatched), file=sys.stderr)
     missing = [a["title"] for a in items if not a["summary"]]
     if missing:
         print("Warning: no summary for:", ", ".join(missing), file=sys.stderr)

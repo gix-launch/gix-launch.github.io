@@ -9,7 +9,7 @@ folder to GitHub Pages / UW web hosting. (Don't publish `ref/` — it holds the 
 |---|---|
 | `index.html` | Overview + current progress (this week, gates passed, timeline), Spirit of Launch projects (two-quarter journey), Schedule (Gantt chart of all gates and presentations), color-coded expectations, Project overview cards, sponsor thank-you, "Interested in sponsoring a project?" contact (Katelin Cannon) |
 | `week.html?id=winter-2` | One page per week: sponsor reviews, gates/presentations due, deliverables, and full rubric. Reached from the **Weeks** menu. |
-| `gates.html` | All 15 gates and 4 presentations by quarter. Passed items are greyed out and the next one is highlighted. |
+| `gates.html` | All 11 gates and 4 presentations by quarter. Passed items are greyed out and the next one is highlighted. |
 | `sponsors.html` | Sponsor guide: outcomes, sponsor role, communication (with feedback check-in dates), alpha-demo expectations, confidentiality & AI |
 | `demo.html` | Final Launch Showcase: date, time and location, agenda, "Add to calendar" (.ics download and Google Calendar link), guest note, and the teams presenting by track |
 | `projects.html` / `project.html?id=<project id>` | Project cards (filter by track and sponsor; filters are kept in the URL, e.g. `projects.html?track=robotics&sponsor=student-led`) → team page with student photos |
@@ -21,9 +21,8 @@ folder to GitHub Pages / UW web hosting. (Don't publish `ref/` — it holds the 
   `python3 scripts/import_canvas.py` to regenerate `assets/js/assignments.js`. Only the "Gate…" and "Presentations"
   assignment groups are imported. Short sponsor-facing summaries, a few renamed titles, and cleaned-up deliverable lists live in the
   `*_OVERRIDES` dictionaries at the top of the script.
-- **Winter dates** are projected from the Winter 2026 export (`shift_days: 364`) and marked *Tentative*. When the
-  Winter 2027 course is set up, re-export it and set `shift_days` to `0`, then remove `tentative: true` from the
-  winter milestones in `data.js`.
+- **Exports from a previous year:** set `shift_days` in `COURSES` (364 keeps weekdays) and the imported items are
+  marked *Tentative*. Both current exports are for 2026–27 (`shift_days: 0`).
 - **Projects** (`projects` in `assets/js/data.js`) were summarized from the decks in `ref/Sponsor decks` and the students from
   `ref/team_roster_final.csv`. Student-led projects have `studentLed: true` and stay out of the sponsor banner.
 - **Directory-release opt-outs:** students who have opted out of UW directory release cannot have their names posted.

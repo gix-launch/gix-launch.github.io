@@ -65,7 +65,7 @@
     <div class="g-body">${D.assignments.map(row).join("")}${todayLine()}</div></div></div>
     <div class="g-legend">
       <span><i class="g-bar done"></i>Complete</span><span><i class="g-bar next"></i>Up next</span>
-      <span><i class="g-bar upcoming"></i>Upcoming</span><span><i class="g-bar tentative"></i>Tentative date</span>
+      <span><i class="g-bar upcoming"></i>Upcoming</span>${D.assignments.some((a) => a.tentative) ? '<span><i class="g-bar tentative"></i>Tentative date</span>' : ""}
       <span><i class="g-diamond"></i>Presentation</span><span class="g-sponsor">Sponsor review</span>
     </div>`;
 })();

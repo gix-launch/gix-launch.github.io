@@ -118,7 +118,7 @@
     return i === progress.nextIndex ? "next" : "upcoming";
   }
   const statusPill = (i) => { const s = milestoneStatus(i); return `<span class="pill ${s}">${STATUS_LABEL[s]}</span>`; };
-  const tentativePill = (item) => (item.tentative ? ' <span class="pill tentative" title="Projected from the Winter 2026 schedule">Tentative</span>' : "");
+  const tentativePill = (item) => (item.tentative ? ' <span class="pill tentative" title="Date not yet confirmed">Tentative</span>' : "");
   const weekOf = (iso) => U.findWeek(WEEKS, iso);
   const weekHref = (iso, anchor) => { const w = weekOf(iso); return w ? `week.html?id=${w.id}${anchor ? "#" + anchor : ""}` : ""; };
   const weekLink = (iso, anchor) => {

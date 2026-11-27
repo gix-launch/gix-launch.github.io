@@ -411,126 +411,125 @@ window.CAPSTONE_ASSIGNMENTS = Object.freeze([
   "quarter": "winter",
   "type": "gate",
   "number": 7,
-  "title": "Gate 7: Working System, Subsystem Mapping, and Integration Plan",
+  "title": "Gate 7: Architecture, Walking Skeleton, and Working Agreement",
   "due": "2027-01-13",
   "time": "11:59 pm",
   "points": 25.0,
-  "tentative": true,
-  "summary": "Map the full system into subsystems; each student builds and demos a Minimum Working System that de-risks a real product assumption.",
+  "tentative": false,
+  "summary": "Map the system into subsystems and interfaces, and ship a first working proof (a thin end-to-end walking skeleton or high-risk technical spikes).",
   "format": null,
   "deliverables": [
-   "Subsystem Map",
-   "Minimum Working Systems (MWS)",
-   "Integration Plan — First Pass",
-   "Prototype Build Plan"
+   "System & Interface Map",
+   "First Working Proof: Walking Skeleton or High-Risk Spikes",
+   "Cycle DRI Ownership & Evidence Log"
   ],
   "rubric": {
    "criteria": [
     {
-     "name": "Subsystem Mapping",
+     "name": "System & Interface Map",
      "points": 6.0,
      "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
        "points": 6.0,
-       "text": "Subsystem map reveals strong systems thinking; Clear separation of concerns and failure modes; Risks are prioritized and connected to design decisions; Diagram could be used directly to guide implementation or onboarding"
+       "text": "Subsystem breakdown is minimal and clearly chosen to de-risk the project; Interfaces are specific enough to build against (schemas, packet formats, physical handoffs); Map could be used directly to onboard a new engineer"
       },
       {
        "label": "Meets expectations",
        "points": 5.0,
-       "text": "All relevant subsystems are clearly identified and diagrammed; Each subsystem includes purpose, inputs, outputs, dependencies, and risks; Diagram reflects real system behavior and interactions; Hidden or non-obvious dependencies are acknowledged"
+       "text": "One clear architecture diagram breaks the product into subsystems; Key inputs, outputs, and preliminary interfaces between subsystems are labeled; An architectural lead is named for each subsystem"
       },
       {
        "label": "Approaching expectations",
        "points": 3.0,
-       "text": "Most major subsystems are identified; Diagram shows basic structure but misses key dependencies or flows; Inputs and outputs are listed but lack specificity; Risks are mentioned but not tied to real system concerns"
+       "text": "Subsystems are identified but boundaries or interfaces are vague; Leads are missing for some subsystems"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "Subsystems are incomplete, vague, or superficial; Major components (hardware/software/data/UI/service) are missing\nInputs, outputs, or dependencies are unclear or incorrect; Diagram does not reflect how the product actually works"
+       "text": "Architecture diagram is missing, unclear, or aspirational; Interfaces and ownership are not defined"
       }
      ]
     },
     {
-     "name": "MWS",
+     "name": "First Working Proof",
      "points": 12.0,
-     "description": "Each student is graded on their own MWS.",
+     "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
        "points": 12.0,
-       "text": "MWS de-risks a critical or high-uncertainty assumption; Reveals limitations, edge cases, or failure modes; Outputs are well-instrumented or measured; MWS integrates cleanly with other subsystems or sets strong interface contracts; Demo communicates insight, not just functionality"
+       "text": "Proof tests the riskiest assumption in the project and produces a clear go / no-go signal; Evidence reveals non-obvious constraints or behaviors that change the plan; New work is clearly separated from prior-quarter prototypes"
       },
       {
        "label": "Meets expectations",
        "points": 10.0,
-       "text": "MWS validates a meaningful product or technical assumption; Includes a complete input → process → output loop; Produces real, observable data or behavior; Can be tested independently and unblocks future work; Clear demo shows evidence of functionality"
+       "text": "A thin end-to-end walking skeleton or targeted high-risk spikes show real product behavior, not library setup or \"Hello World\"; The assumption being tested is stated; Observable output or data proves it works; Team demo video (≤ 2 min) shows the working proof in action"
       },
       {
        "label": "Approaching expectations",
        "points": 6.0,
-       "text": "MWS functions but validates a weak or indirect assumption; Limited interaction with other subsystems; Inputs or outputs are real but poorly defined or measured; Demo shows functionality but lacks clarity or rigor"
+       "text": "Proof works but tests a low-risk or loosely stated assumption; Evidence of real behavior is partial or hard to interpret; Newly built work is hard to separate from prior work"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "Not owning MWS; MWS is trivial or infrastructure-only (e.g., simple API call, tool demo); No meaningful product assumption is validated; Behavior is mocked or non-functional; Demo does not show real data or system behavior"
+       "text": "No real working proof is shown; Work is setup, tutorial-level, or untested; Demo video is missing"
       }
      ]
     },
     {
-     "name": "Integration Plan",
+     "name": "Technical & Integration Risks",
      "points": 4.0,
      "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
        "points": 4.0,
-       "text": "Integration plan anticipates future scaling or change\nInterfaces are clearly defined with guarantees and expectations; Potential integration risks are identified and mitigated; Plan enables parallel development across the team"
+       "text": "Risks are prioritized and tied to evidence from the working proof; Each risk has a credible mitigation or test planned for Gate 8"
       },
       {
        "label": "Meets expectations",
        "points": 3.0,
-       "text": "Clear communication pathways between subsystems; Data formats and protocols are specified at a high level; Preliminary interface contracts are defined; Integration plan reflects actual system constraints"
+       "text": "Top 2–3 technical or integration risks are identified; Risks are specific to this system's subsystems and interfaces"
       },
       {
        "label": "Approaching expectations",
-       "points": 1.0,
-       "text": "Basic communication pathways are identified; Some data formats or interfaces are mentioned but incomplete; Interface responsibilities are unclear or assumed"
+       "points": 2.0,
+       "text": "Risks are listed but generic or not tied to the architecture"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "Integration plan is vague or missing; Communication paths between subsystems are unclear; Data formats and interfaces are not specified"
+       "text": "Risks are missing or ignored"
       }
      ]
     },
     {
-     "name": "Prototype Plan",
+     "name": "DRI Ownership & Evidence Log",
      "points": 3.0,
      "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
        "points": 3.0,
-       "text": "Plan shows strong anticipation of risks and contingencies; Dependencies and handoffs are explicitly managed; Testing strategy is embedded in the plan; Prototype clearly sets up future development milestones"
+       "text": "Every deliverable links to an artifact that independently verifies the owner's work; Next-cycle priorities are concrete and sequenced against the team's critical path; Shared work on hard boundaries is split into distinct, verifiable pieces"
       },
       {
        "label": "Meets expectations",
        "points": 2.0,
-       "text": "Plan is realistic and achievable by next Thursday; Clear ownership of subsystems and tasks; Step-by-step build plan with tools, APIs, or materials; Known blockers and unknowns are identified"
+       "text": "Every team member is a named DRI for a distinct deliverable; Each outcome is marked Done / Partial / Blocked with a one-line note; Each row links a verifiable artifact (PR, CAD revision, Figma history, log, or clip); Each row names a concrete next-cycle deliverable"
       },
       {
        "label": "Approaching expectations",
        "points": 1.0,
-       "text": "Plan is mostly feasible but lacks detail or risk awareness; Roles are assigned but dependencies are unclear; Tools and materials are listed but not fully justified"
+       "text": "Table is present but some deliverables are vague or shared without clear owners; Some artifact links are missing or do not verify the claimed work"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "Plan is unrealistic, incomplete, or vague; Ownership is unclear or missing; Steps are high-level without actionable detail"
+       "text": "DRI table is missing or incomplete; Contributions cannot be verified; Next-cycle priorities are absent"
       }
      ]
     }
@@ -544,450 +543,153 @@ window.CAPSTONE_ASSIGNMENTS = Object.freeze([
   "quarter": "winter",
   "type": "gate",
   "number": 8,
-  "title": "Gate 8: Usability Testing of Early Subsystems (Pre-Integration Stage)",
-  "due": "2027-01-20",
+  "title": "Gate 8: Critical Integration and Early User Validation",
+  "due": "2027-01-27",
   "time": "11:59 pm",
   "points": 25.0,
-  "tentative": true,
-  "summary": "Each student usability-tests an early subsystem with real users before integration, and uses the evidence to reorder the build.",
+  "tentative": false,
+  "summary": "Connect the riskiest subsystem interface with live data flowing across it, and test the riskiest user-facing assumption with real participants.",
   "format": null,
   "deliverables": [
-   "Testable Subsystem(s) Overview and Test Objectives",
-   "Test Protocol",
-   "Findings & Evidence",
-   "Implications for Integration",
-   "Revised Subsystem Roadmap",
-   "Appendix"
+   "Critical Interface Contract & Live Integration Test",
+   "Early User Validation Check",
+   "Critical Path to Alpha",
+   "Cycle DRI Ownership & Evidence Log"
   ],
   "rubric": {
    "criteria": [
     {
-     "name": "Testable Subsystem & Objectives",
+     "name": "Interface Contract & Live Integration Test",
+     "points": 10.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 10.0,
+       "text": "Tests probe edge cases, latency, or physical limits beyond the happy path; Evidence is well instrumented and easy to interpret; Results reshape the interface contract or the integration plan"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 8.0,
+       "text": "The 1–2 riskiest subsystem interfaces are identified with their contract (payload or signal format, protocol, latency or physical constraints, any stubbed module); At least three integration test cases list inputs, expected cross-boundary behavior, pass/fail criteria, and actual results; Live demo clip (≤ 2 min) shows real subsystems exchanging signals or data, not both sides mocked"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 6.0,
+       "text": "Integration is attempted but the boundary chosen is low risk or the contract is loosely defined; Fewer than three test cases, or pass/fail criteria are unclear; Demo relies heavily on mocks"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "No real cross-boundary integration is shown; Tests are missing, trivial, or both sides are mocked; Demo clip is missing"
+      }
+     ]
+    },
+    {
+     "name": "Integration Bug Log",
      "points": 4.0,
      "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
        "points": 4.0,
-       "text": "Selects a high-risk or high-impact subsystem strategically; Objectives clearly de-risk core product assumptions; Shows strong understanding of how early usability affects integration and system design"
+       "text": "Debugging is systematic and reveals deeper architectural or interface flaws; Lessons are generalized to upcoming integrations"
       },
       {
        "label": "Meets expectations",
        "points": 3.0,
-       "text": "Clearly identifies a meaningful, testable subsystem; Explains how it fits into the user experience and product concept; States specific, testable assumptions tied to risks, requirements, or design decisions; Objectives are phrased as hypotheses or questions that testing can answer"
+       "text": "Top integration issues are listed in a compact table; Root-cause hypotheses are reasonable and evidence based; Fixes or open risks are stated; A DRI is named for each issue"
       },
       {
        "label": "Approaching expectations",
        "points": 2.0,
-       "text": "Subsystem is identified but its role in the user experience is weakly justified; Objectives relate to usability but are not clearly testable; Links to assumptions or risks are present but superficial"
+       "text": "Issues are listed but weakly analyzed; Root causes or owners are vague"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "Subsystem tested is unclear, trivial, or not testable with users; Objectives are vague or generic (e.g., “see if users like it”); Assumptions, risks, or user requirements are not identified"
+       "text": "Integration issues are not reported or are glossed over"
       }
      ]
     },
     {
-     "name": "Test Protocol & Execution",
+     "name": "Early User Validation",
      "points": 6.0,
      "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
        "points": 6.0,
-       "text": "Protocol is well-designed and repeatable; Tasks intentionally probe known or suspected risks; Method choices are well-justified given subsystem maturity; Demonstrates care in minimizing bias or leading behavior"
+       "text": "Testing targets the user-facing assumption where comprehension or trust matters most; Findings are surprising or decisive and clearly change design or technical choices; Analysis is rigorous for the sample size"
       },
       {
        "label": "Meets expectations",
        "points": 5.0,
-       "text": "Clearly describes who was tested and why; Chooses an appropriate usability testing method; Defines realistic tasks aligned with test objectives; Uses systematic observation or recording methods"
+       "text": "Scope and protocol are summarized: interaction tested, hypotheses, participant count, and method; Tests use real participants; Top 3 findings are backed by evidence and analysis; Design or technical implications are explained and justified; Every team member leads some tests or analysis"
       },
       {
        "label": "Approaching expectations",
        "points": 3.0,
-       "text": "Method is reasonable but loosely described; Limited justification for participant selection or task design; Data capture methods are basic or inconsistently applied"
+       "text": "Testing is done but the protocol is thin or participants are not representative; Findings are listed but weakly supported or not connected to decisions"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "Testing method is unclear, inappropriate, or not executed; Participants are missing, insufficient, or not representative; Tasks or procedures are poorly defined or missing"
+       "text": "No user validation was done, or findings are anecdotal or unsupported"
       }
      ]
     },
     {
-     "name": "Findings & Evidence",
-     "points": 8.0,
+     "name": "Critical Path to Alpha",
+     "points": 2.0,
      "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
-       "points": 8.0,
-       "text": "Evidence reveals subtle or non-obvious usability issues\nIdentifies patterns across users or tasks; Findings challenge assumptions or reveal unexpected behavior; Demonstrates strong observational and analytical skill"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 7.0,
-       "text": "Presents concrete, traceable evidence (quotes, images, logs, errors); Clearly distinguishes observation from interpretation; Labels issues by severity (critical / medium / nice-to-fix); Summarizes what was learned that was previously unknown"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 4.0,
-       "text": "Evidence is present but limited in scope or clarity; Findings are valid but weakly connected to observations; Severity labels are applied inconsistently"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Findings are opinion-based or speculative; Little or no supporting evidence is provided; Observations are vague or unsubstantiated"
-      }
-     ]
-    },
-    {
-     "name": "Implications for Integration & Design Decisions",
-     "points": 4.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 4.0,
-       "text": "Demonstrates systems-level thinking; Uses findings to reprioritize integration order or architecture; Anticipates downstream effects of usability issues; Shows clear evolution of the project plan based on evidence"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 3.0,
-       "text": "Clearly explains how usability findings affect design, integration, or technical priorities; Connects issues to specific changes in UI, hardware, AI, or workflow; Shows how testing informs sequencing or system decisions"
-      },
-      {
-       "label": "Approaching expectations",
        "points": 2.0,
-       "text": "Some design or integration changes are suggested; Connections to findings are present but weak"
+       "text": "Blockers are sequenced with dependencies and lead times; Plan shows clear judgment about what to cut or stub for Alpha"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 1.5,
+       "text": "Top 3 blockers to a complete end-to-end Alpha flow are listed (technical, hardware lead time, or UX); Each has a named DRI and a target fix date"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 1.0,
+       "text": "Blockers are listed but vague, or DRIs and dates are missing"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "No clear link between findings and next steps; Implications are generic or unrelated to integration"
+       "text": "No critical path to Alpha is given"
       }
      ]
     },
     {
-     "name": "Revised Subsystem Roadmap",
+     "name": "DRI Ownership & Evidence Log",
      "points": 3.0,
      "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
        "points": 3.0,
-       "text": "Roadmap reflects strategic trade-offs informed by testing; Demonstrates strong judgment in scoping and sequencing; Shows readiness for integration while managing risk"
+       "text": "Every deliverable links to an artifact that independently verifies the owner's work; Next-cycle priorities are concrete and sequenced against the team's critical path; Shared work on hard boundaries is split into distinct, verifiable pieces"
       },
       {
        "label": "Meets expectations",
        "points": 2.0,
-       "text": "Explicitly states what will be fixed, delayed, integrated, or deprioritized; Decisions are clearly justified by usability evidence; Shows realistic planning based on subsystem maturity"
+       "text": "Every team member is a named DRI for a distinct deliverable; Each outcome is marked Done / Partial / Blocked with a one-line note; Each row links a verifiable artifact (PR, CAD revision, Figma history, log, or clip); Each row names a concrete next-cycle deliverable"
       },
       {
        "label": "Approaching expectations",
        "points": 1.0,
-       "text": "Roadmap updates are present but vague or conservative; Limited prioritization or rationale"
+       "text": "Table is present but some deliverables are vague or shared without clear owners; Some artifact links are missing or do not verify the claimed work"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "Roadmap changes are missing or unjustified; No clear link to usability findings"
-      }
-     ]
-    }
-   ],
-   "bands": ""
-  }
- },
- {
-  "id": "gate-9",
-  "course": "TECHIN 542",
-  "quarter": "winter",
-  "type": "gate",
-  "number": 9,
-  "title": "Gate 9: Integration Plan & Test",
-  "due": "2027-01-27",
-  "time": "11:59 pm",
-  "points": 25.0,
-  "tentative": true,
-  "summary": "Connect working subsystems, run integration tests with real data flowing between them, and plan full integration.",
-  "format": null,
-  "deliverables": [
-   "Subsystem Integration Map",
-   "Integration Plan (Before Testing)",
-   "Integration Testing",
-   "Integration Failures & Debugging Analysis",
-   "Next-Step Full Integration Plan",
-   "Appendix"
-  ],
-  "rubric": {
-   "criteria": [
-    {
-     "name": "Subsystem Integration Map",
-     "points": 4.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 4.0,
-       "text": "Integration map demonstrates strong systems thinking; Integration boundaries and failure points are clearly identified; Assumptions are challenged or refined based on integration; Map could be used directly for future development or onboarding"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 3.0,
-       "text": "Clear diagram showing integrated subsystems and data/control flow; Interfaces and protocols are explicitly defined; Assumptions made by each subsystem are identified; Ownership of subsystems is clearly labeled\nText explanation accurately reflects the diagram"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 2.0,
-       "text": "Map shows which subsystems are integrated; Data flow direction is present but underspecified; Interfaces or protocols are mentioned but not clearly defined; Assumptions are stated but not examined"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Integration map is incomplete or unclear; Subsystems being integrated are not clearly identified; Data/control flow is missing or incorrect; Interfaces or assumptions are not specified; Ownership labels are missing or ambiguous"
-      }
-     ]
-    },
-    {
-     "name": "Integration Plan",
-     "points": 4.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 4.0,
-       "text": "Plan anticipates integration risks and failure modes; Constraints are used to shape testing strategy; Fallbacks or stubs are thoughtfully designed; Plan enables efficient debugging and iteration"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 3.0,
-       "text": "Clear integration objective describing expected joint behavior; Interfaces, schemas, or protocols are specified; Technical constraints (latency, timing, formats, etc.) are identified; Test environment, tools, and fallback strategies are described"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 2.0,
-       "text": "Objective is stated but loosely scoped; Some interfaces or constraints are identified; Test environment setup is partially described"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Integration objective is unclear or trivial; Interfaces, constraints, or test setup are missing; Plan does not meaningfully prepare for testing"
-      }
-     ]
-    },
-    {
-     "name": "Integration Testing & Evidence",
-     "points": 10.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 10.0,
-       "text": "Tests reveal edge cases, performance limits, or unexpected behavior; Evidence is well-instrumented and easy to interpret; Integration behavior is stress-tested or probed beyond happy paths; Testing produces insights that shape future integration"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 8.0,
-       "text": "At least three meaningful integration test cases are defined; Expected behaviors and pass/fail criteria are clear; Evidence shows real data or control flowing between subsystems; Tests validate that subsystems work together as intended"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 6.0,
-       "text": "Tests exercise integration but are limited in scope; Evidence is present but incomplete or unclear; Test cases lack rigor or coverage"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Tests are missing, trivial, or unrelated to integration; Evidence does not demonstrate real subsystem communication; Pass/fail criteria are absent or meaningless"
-      }
-     ]
-    },
-    {
-     "name": "Integration Failure & Debugging",
-     "points": 4.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 4.0,
-       "text": "Demonstrates strong diagnostic reasoning; Uses systematic debugging strategies; Identifies deeper architectural or interface flaws; Extracts general lessons applicable to future integration"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 3.0,
-       "text": "Meaningful integration issues are identified; Root cause hypotheses are reasonable and evidence-based; Debugging steps are clearly documented; Fixes or unresolved risks are explicitly stated"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 2.0,
-       "text": "Issues are listed but weakly analyzed; Debugging steps are incomplete or superficial; Root cause hypotheses are vague"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Integration issues are not reported or are glossed over; Debugging process is unclear or absent; Root causes are not investigated"
-      }
-     ]
-    },
-    {
-     "name": "Full Integration Plan",
-     "points": 3.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 3.0,
-       "text": "Plan reflects learning from current integration results; Integration order is strategically chosen to reduce risk; Shows readiness for end-to-end system assembly; Anticipates scaling or robustness concerns"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 2.0,
-       "text": "Clearly identifies unintegrated subsystems; Describes remaining technical blockers; Proposes a realistic integration sequence; Sets expectations for the next major demo"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 1.0,
-       "text": "Plan identifies remaining work but lacks prioritization; Technical risks are acknowledged but not addressed"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Future integration plan is missing or unrealistic; Remaining subsystems or blockers are not identified"
-      }
-     ]
-    }
-   ],
-   "bands": ""
-  }
- },
- {
-  "id": "gate-10",
-  "course": "TECHIN 542",
-  "quarter": "winter",
-  "type": "gate",
-  "number": 10,
-  "title": "Gate 10: Subsystem Completion + Partial Integration Review",
-  "due": "2027-02-03",
-  "time": "11:59 pm",
-  "points": 25.0,
-  "tentative": true,
-  "summary": "Health check: most subsystems working, at least one partial integration demonstrated, and a two-week plan to finish.",
-  "format": null,
-  "deliverables": [
-   "Subsystems Development Report",
-   "Partial Integration Demo + Test Results",
-   "Updated Integration Plan (Post-Test Revision)",
-   "Next 2-Week Action Plan"
-  ],
-  "rubric": {
-   "criteria": [
-    {
-     "name": "Subsystem Development",
-     "points": 8.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 8.0,
-       "text": "Report gives a realistic, high-fidelity view of system health; Evidence is well-organized and easy to audit; Risks are prioritized and connected to mitigation strategies; Report could be used directly for project management or advisor review"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 7.0,
-       "text": "All subsystems from Gate 7 are clearly reported with current status; Each status claim is supported by concrete evidence; Remaining work, risks, and dependencies are clearly articulated; Ownership or responsibility is clearly indicated"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 4.0,
-       "text": "Subsystems are listed with basic status updates; Evidence is present but limited or weakly connected; Risks and dependencies are acknowledged but superficial"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Subsystem statuses are unclear, inaccurate, or missing; Evidence is absent or not tied to subsystem claims; Remaining work, risks, or dependencies are not identified"
-      }
-     ]
-    },
-    {
-     "name": "Partial Integration Demo & Test",
-     "points": 10.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 10.0,
-       "text": "Integration reveals non-obvious issues or constraints; Evidence includes logs, traces, or measurements that aid diagnosis; Testing goes beyond “happy path” validation; Integration choices are clearly justified"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 8.0,
-       "text": "At least one meaningful partial integration workflow is shown; Tests are clearly described with expected vs. actual behavior; Evidence demonstrates real subsystem communication; Known issues are clearly identified"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 5.0,
-       "text": "Partial integration is demonstrated but limited in scope; Evidence shows basic interaction but lacks depth; Known issues are mentioned but not analyzed"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "No meaningful partial integration is demonstrated; Evidence does not show real interaction between subsystems; Expected vs. actual behavior is not discussed"
-      }
-     ]
-    },
-    {
-     "name": "Updated Integration",
-     "points": 4.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 4.0,
-       "text": "Plan shows strong adaptation to real constraints; Integration sequence is strategically reprioritized; Demonstrates readiness for full system integration; Shows systems-level reasoning"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 3.0,
-       "text": "Integration plan is updated based on partial integration results; Architecture diagram reflects current reality; Steps, owners, and timeline are clearly revised; Blockers and mitigation strategies are identified"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 2.0,
-       "text": "Plan shows some updates but limited reflection; Ownership, timelines, or blockers are vague"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Integration plan is missing or unchanged from earlier gates; Updates are not informed by test results"
-      }
-     ]
-    },
-    {
-     "name": "Next 2-Week Plan",
-     "points": 3.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 3.0,
-       "text": "Plan is well-sequenced and risk-aware; Dependencies and handoffs are explicitly managed; Demonstrates strong execution planning"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 2.0,
-       "text": "Clear ownership of subsystems and tasks; Realistic milestones and integration goals; Testing plan and buffer time are included; Plan reflects current constraints and risks"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 1.0,
-       "text": "Plan outlines next steps but lacks specificity; Milestones or testing plans are underdeveloped"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Action plan is vague, unrealistic, or incomplete; Responsibilities are unclear"
+       "text": "DRI table is missing or incomplete; Contributions cannot be verified; Next-cycle priorities are absent"
       }
      ]
     }
@@ -1005,150 +707,497 @@ window.CAPSTONE_ASSIGNMENTS = Object.freeze([
   "due": "2027-02-04",
   "time": null,
   "points": 50.0,
-  "tentative": true,
-  "summary": "System review of architecture, Minimum Working Systems, and early integration (Gates 7–9), with a live demo.",
-  "format": "12 minutes including demo and Q&A; poster required",
+  "tentative": false,
+  "summary": "System review of architecture, the first working proof, and critical interface integration (Gates 7–8), with a live demo.",
+  "format": "10 minutes including demo and Q&A; poster required",
   "deliverables": [
    "Problem context and target user",
-   "System overview and architecture (subsystems and integrations)",
-   "Minimum Working Systems",
-   "Early integration efforts, testing, and evidence",
-   "Unknowns, risks, and next-step plan"
+   "System overview and architecture (subsystems, key interfaces, and leads)",
+   "Early working proof and early user-validation insights",
+   "Critical interface integration test results and evidence",
+   "Path to the Gate 9 Alpha system"
   ],
   "rubric": {
    "criteria": [
     {
-     "name": "Subsystem Mapping & Architecture",
+     "name": "System Architecture & Interfaces",
      "points": 10.0,
      "description": "",
      "levels": [
       {
-       "label": "Exceeds Expectations",
+       "label": "Exceeds expectations",
        "points": 10.0,
-       "text": "Subsystem map demonstrates strong systems thinking; Hidden dependencies or risks are explicitly identified; Architecture reflects learning from early builds"
+       "text": "Architecture shows strong systems thinking; Hidden dependencies or risks are explicitly identified; Architecture reflects learning from early builds"
       },
       {
-       "label": "Meets Expectations",
+       "label": "Meets expectations",
        "points": 8.0,
-       "text": "Clear subsystem map reflecting current system understanding; Subsystem purposes, inputs, outputs, and dependencies are identified; Ownership is clearly assigned"
-      },
-      {
-       "label": "Approaching Expectations",
-       "points": 5.0,
-       "text": "Subsystems are identified but lack clarity or completeness; Ownership or interfaces are weakly defined"
-      },
-      {
-       "label": "Missed Expectations",
-       "points": 0.0,
-       "text": "Subsystem map is missing, unclear, or aspirational; Dependencies and ownership are not defined"
-      }
-     ]
-    },
-    {
-     "name": "MWS Execution",
-     "points": 10.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds Expectations",
-       "points": 10.0,
-       "text": "MWS validate or invalidate key assumptions; Systems meaningfully de-risk future integration; Evidence reveals non-obvious constraints or behaviors"
-      },
-      {
-       "label": "Meets Expectations",
-       "points": 8.0,
-       "text": "Each team member presents at least one meaningful MWS; MWS are functional, testable, and foundational; Evidence of real behavior or data is shown"
-      },
-      {
-       "label": "Approaching Expectations",
-       "points": 5.0,
-       "text": "MWS exist but are minimally functional or weakly justified; Limited evidence of functionality"
-      },
-      {
-       "label": "Missed Expectations",
-       "points": 0.0,
-       "text": "No real working systems demonstrated; MWS are trivial, speculative, or untested"
-      }
-     ]
-    },
-    {
-     "name": "Integration & Interface",
-     "points": 10.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds Expectations",
-       "points": 10.0,
-       "text": "Integration reveals important failures or constraints; Team demonstrates strong understanding of interface contracts; Integration choices are well justified; Testing uncovers failure modes or performance issues; Evidence directly informs next steps; Team shows strong debugging discipline"
-      },
-      {
-       "label": "Meets Expectations",
-       "points": 8.0,
-       "text": "At least two subsystems are integrated; Real data, signals, or events flow between components; Interfaces and protocols are clearly described; Integration tests are run and documented; Expected vs. actual behavior is explained; Concrete evidence is shown (logs, traces, demos)"
-      },
-      {
-       "label": "Approaching Expectations",
-       "points": 5.0,
-       "text": "Integration attempted but shallow or purely conceptual; Interfaces are weakly defined; Testing is limited or superficial; Evidence is partial or poorly interpreted"
-      },
-      {
-       "label": "Missed Expectations",
-       "points": 0.0,
-       "text": "No integration attempts made; Subsystems remain fully isolated; No integration testing performed; Claims are unsupported by evidence"
-      }
-     ]
-    },
-    {
-     "name": "Risk Awareness & Plan",
-     "points": 10.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds Expectations",
-       "points": 10.0,
-       "text": "Risks are clearly prioritized and justified; Team demonstrates foresight and realistic planning; Plan demonstrates strong prioritization; Anticipates integration challenges; Shows clear momentum toward full system build"
-      },
-      {
-       "label": "Meets Expectations",
-       "points": 8.0,
-       "text": "Key technical, integration, and usability risks are identified; Risks are tied to system behavior or evidence; Clear, actionable plan for the next 2–3 weeks; Tasks are owned and aligned with identified risks; Plan builds directly on current system state"
+       "text": "Clear system overview reflecting the current build (subsystems, key interfaces, and leads); Inputs, outputs, and dependencies are identified; Draws directly on Gate 7–8 work"
       },
       {
        "label": "Approaching expectations",
        "points": 5.0,
-       "text": "Risks are identified but poorly prioritized; Plan exists but lacks specificity or realism"
+       "text": "Subsystems are identified but lack clarity or completeness; Interfaces or ownership are weakly defined"
       },
       {
-       "label": "Missed Expectations",
+       "label": "Missed expectations",
        "points": 0.0,
-       "text": "Risks and unknowns are ignored or minimized; No clear plan for next steps; Ownership and sequencing are unclear"
+       "text": "Architecture is missing, unclear, or aspirational; Interfaces and ownership are not defined"
       }
      ]
     },
     {
-     "name": "Individual Contribution & Communication",
+     "name": "Early Working Proof & User Validation",
      "points": 10.0,
      "description": "",
      "levels": [
       {
-       "label": "Exceeds Expectations",
+       "label": "Exceeds expectations",
        "points": 10.0,
-       "text": "Individuals demonstrate leadership/ownership; Students confidently answer questions beyond their own subsystem; Team appears well-aligned and professionally prepared; Presentation feels like a real industry review; Strong narrative flow and confidence; Team engages reviewers professionally and effectively"
+       "text": "Working proof and user insights validate or invalidate key assumptions; Evidence reveals non-obvious constraints that changed the plan"
       },
       {
-       "label": "Meets Expectations",
+       "label": "Meets expectations",
        "points": 8.0,
-       "text": "Clear, professional communication; Slides support but not replace spoken explanation; Team handles questions calmly and thoughtfully; All students participate verbally; Each student demonstrates understanding of the full system; Individuals can explain their contributions clearly"
+       "text": "Walking skeleton or high-risk spikes are demonstrated live where possible, with stubbed parts explained; Early user-validation insights are presented with evidence"
       },
       {
        "label": "Approaching expectations",
        "points": 5.0,
-       "text": "All students speak, but understanding varies; Some reliance on teammates to answer questions; Communication is understandable but uneven; Overuse of slides or reading detracts from clarity"
+       "text": "Working proof is minimally functional or weakly justified; User insights are anecdotal"
       },
       {
-       "label": "Missed Expectations",
+       "label": "Missed expectations",
        "points": 0.0,
-       "text": "Presentation is disorganized or scripted or not on time; Communication undermines credibility; One or more students do not meaningfully participate; Individuals cannot explain the project or their role"
+       "text": "No real working proof is demonstrated; No user validation is presented"
+      }
+     ]
+    },
+    {
+     "name": "Critical Interface Integration",
+     "points": 10.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 10.0,
+       "text": "Integration reveals important failures or constraints; Team demonstrates strong understanding of interface contracts; Evidence directly informs next steps"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 8.0,
+       "text": "Real data, signals, or events flow across the critical interface; Integration test results show expected versus actual behavior; Concrete evidence is shown (logs, traces, demos)"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 5.0,
+       "text": "Integration is shallow or largely mocked; Testing is limited or evidence is poorly interpreted"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "No integration is attempted; Subsystems remain isolated; Claims are unsupported by evidence"
+      }
+     ]
+    },
+    {
+     "name": "Risks & Path to Alpha",
+     "points": 10.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 10.0,
+       "text": "Risks are clearly prioritized and justified; Plan shows strong prioritization and realistic sequencing toward the Gate 9 Alpha system"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 8.0,
+       "text": "Key technical, integration, and usability risks are identified and tied to evidence; Path to the Gate 9 Alpha system names blockers and DRIs"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 5.0,
+       "text": "Risks are identified but poorly prioritized; Plan lacks specificity or realism"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "Risks are ignored or minimized; No clear path to Alpha"
+      }
+     ]
+    },
+    {
+     "name": "Individual Ownership & Communication",
+     "points": 10.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 10.0,
+       "text": "Students confidently answer questions beyond their own work; Presentation feels like a real industry review; Poster and demo are clear and professional"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 8.0,
+       "text": "All students participate in person and verbally; Each student explains the whole system and defends the artifacts they owned; Presentation and demo fit in 7 minutes with time for Q&A; Poster is presented; No reading from a script"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 5.0,
+       "text": "All students speak, but understanding varies; Some reliance on teammates to answer questions; Reading or overrunning time detracts from clarity"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "Presentation is disorganized, scripted, or over time; One or more students do not meaningfully participate; Individuals cannot explain their role"
+      }
+     ]
+    }
+   ],
+   "bands": ""
+  }
+ },
+ {
+  "id": "gate-9",
+  "course": "TECHIN 542",
+  "quarter": "winter",
+  "type": "gate",
+  "number": 9,
+  "title": "Gate 9: Alpha System (End-to-End Core Build)",
+  "due": "2027-02-10",
+  "time": "11:59 pm",
+  "points": 25.0,
+  "tentative": false,
+  "summary": "Alpha system: one complete, real end-to-end path for a primary use case. It may be slow, unpolished, or partly manual.",
+  "format": null,
+  "deliverables": [
+   "Live End-to-End Alpha Demo",
+   "Reality-Check Architecture Overlay",
+   "E2E Bottlenecks & Confirmed Week 7 Validation Schedule",
+   "Cycle DRI Ownership & Evidence Log"
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "name": "End-to-End Alpha Demo",
+     "points": 12.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 12.0,
+       "text": "The Alpha flow is robust enough to run more than once on camera; Demo exposes real limits honestly and shows the team understands why they occur"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 10.0,
+       "text": "Video (≤ 3 min) shows one complete primary flow from start to finish through real, integrated components (for example user action → processing → response, or sensor → logic → actuator); Every manual or stubbed step is clearly labeled"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 6.0,
+       "text": "Flow is shown but parts are disconnected, heavily stubbed, or not clearly labeled; Demo covers only part of the primary use case"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "No end-to-end flow is shown; Components run only in isolation; Demo video is missing"
+      }
+     ]
+    },
+    {
+     "name": "Reality-Check Architecture Overlay",
+     "points": 4.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 4.0,
+       "text": "Overlay is precise enough to plan the remaining work from; Differences from the Gate 7 architecture are explained"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 3.0,
+       "text": "The Gate 7 architecture diagram is reused and color-coded by what is true today: Implemented & Integrated, Implemented Standalone, or Stubbed / Out of Scope for Alpha; The start-to-end Alpha path is labeled"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 2.0,
+       "text": "Overlay is present but reflects intention more than reality, or the Alpha path is unclear"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "Overlay is missing or does not match the demonstrated system"
+      }
+     ]
+    },
+    {
+     "name": "E2E Bottlenecks",
+     "points": 3.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 3.0,
+       "text": "Bottlenecks are measured, not just observed, and prioritized by their impact on the demo and on field validation"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 2.0,
+       "text": "Key issues that surfaced once components ran together are listed (for example latency, state mismatch, calibration drift, UX friction); Each has a DRI"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 1.0,
+       "text": "Issues are listed but generic or without owners"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "Bottlenecks are not identified"
+      }
+     ]
+    },
+    {
+     "name": "Week 7 Validation Schedule",
+     "points": 3.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 3.0,
+       "text": "Sessions cover a deliberate mix of users and stakeholders matched to the riskiest open questions"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 2.0,
+       "text": "At least 2–3 external user or stakeholder sessions are already booked for Week 7; Each lists the date, participant profile, and the team member leading it"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 1.0,
+       "text": "Sessions are planned but not confirmed, or details are missing"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "No validation sessions are scheduled"
+      }
+     ]
+    },
+    {
+     "name": "DRI Ownership & Evidence Log",
+     "points": 3.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 3.0,
+       "text": "Every deliverable links to an artifact that independently verifies the owner's work; Next-cycle priorities are concrete and sequenced against the team's critical path; Shared work on hard boundaries is split into distinct, verifiable pieces"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 2.0,
+       "text": "Every team member is a named DRI for a distinct deliverable; Each outcome is marked Done / Partial / Blocked with a one-line note; Each row links a verifiable artifact (PR, CAD revision, Figma history, log, or clip); Each row names a concrete next-cycle deliverable"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 1.0,
+       "text": "Table is present but some deliverables are vague or shared without clear owners; Some artifact links are missing or do not verify the claimed work"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "DRI table is missing or incomplete; Contributions cannot be verified; Next-cycle priorities are absent"
+      }
+     ]
+    }
+   ],
+   "bands": ""
+  }
+ },
+ {
+  "id": "gate-10",
+  "course": "TECHIN 542",
+  "quarter": "winter",
+  "type": "gate",
+  "number": 10,
+  "title": "Gate 10: System and Field Validation",
+  "due": "2027-02-17",
+  "time": "11:59 pm",
+  "points": 25.0,
+  "tentative": false,
+  "summary": "Stress-test the Alpha system for repeatability and failure modes, and validate it with real users or stakeholders outside the classroom.",
+  "format": null,
+  "deliverables": [
+   "Internal Reliability & Boundary Testing",
+   "External Field / Stakeholder Validation",
+   "Combined Shortlist for Gate 11 Feature Freeze",
+   "Cycle DRI Ownership & Evidence Log"
+  ],
+  "rubric": {
+   "criteria": [
+    {
+     "name": "Repeatability Testing",
+     "points": 6.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 6.0,
+       "text": "Test protocol is reproducible by someone outside the team; Metrics are compared against targets; Results reveal performance limits or trends"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 5.0,
+       "text": "2–3 realistic end-to-end scenarios are run multiple consecutive times across varied inputs or conditions; Runs passed / total and key metrics (latency, accuracy, error rate, etc.) are reported; A clip (≤ 2 min) shows consecutive runs or logged execution; Test protocol is clear"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 3.0,
+       "text": "Testing is limited to few runs or a single condition; Metrics or protocol are incomplete"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "No repeatability testing; Claims are not supported by logged runs"
+      }
+     ]
+    },
+    {
+     "name": "Failure-Mode Analysis",
+     "points": 3.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 3.0,
+       "text": "Stress conditions are chosen deliberately to find the system's breaking points; Failures are traced to root causes"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 2.0,
+       "text": "Failure-mode table records where the system degrades or breaks under bad, missing, or stress inputs, with observed behavior, evidence (log or metric), severity, and DRI"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 1.0,
+       "text": "Some failure modes are listed but evidence or severity is missing; Only happy-path inputs were tried"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "Failure modes are not explored"
+      }
+     ]
+    },
+    {
+     "name": "Field & Stakeholder Sessions",
+     "points": 5.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 5.0,
+       "text": "Participants closely match the target users or deciders; Sessions are run in realistic settings that test the system as it would really be used"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 4.0,
+       "text": "The system is tested with real users or stakeholders outside the classroom; Profile, count, and setting are reported; Each team member's role is shown with labeled photos or a brief clip (≤ 2 min)"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 2.0,
+       "text": "Sessions are few, convenience samples, or roles are unclear"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "No external validation sessions were held"
+      }
+     ]
+    },
+    {
+     "name": "Observed Field Gaps",
+     "points": 5.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 5.0,
+       "text": "Gaps reveal non-obvious or systemic issues; Evidence clearly links each gap to risk or value for launch"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 4.0,
+       "text": "Top 4–6 real-world gaps are backed by quotes, task errors, or telemetry; Each is tagged Critical / Medium / Minor and notes who observed or documented it"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 2.0,
+       "text": "Gaps are listed but weakly supported or not prioritized"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "Gaps are vague, generic, or not grounded in evidence"
+      }
+     ]
+    },
+    {
+     "name": "Shortlist for Beta Feature Freeze",
+     "points": 3.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 3.0,
+       "text": "Prioritization shows clear trade-offs under time and scope; Shortlist is realistic for the time left before Beta"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 2.0,
+       "text": "Lab and field findings are combined into one prioritized shortlist of the top 3–5 fixes to implement before Beta"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 1.0,
+       "text": "Shortlist is present but not prioritized or not tied to findings"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "No shortlist, or fixes are unrelated to the evidence"
+      }
+     ]
+    },
+    {
+     "name": "DRI Ownership & Evidence Log",
+     "points": 3.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 3.0,
+       "text": "Every deliverable links to an artifact that independently verifies the owner's work; Next-cycle priorities are concrete and sequenced against the team's critical path; Shared work on hard boundaries is split into distinct, verifiable pieces"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 2.0,
+       "text": "Every team member is a named DRI for a distinct deliverable; Each outcome is marked Done / Partial / Blocked with a one-line note; Each row links a verifiable artifact (PR, CAD revision, Figma history, log, or clip); Each row names a concrete next-cycle deliverable"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 1.0,
+       "text": "Table is present but some deliverables are vague or shared without clear owners; Some artifact links are missing or do not verify the claimed work"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "DRI table is missing or incomplete; Contributions cannot be verified; Next-cycle priorities are absent"
       }
      ]
     }
@@ -1162,602 +1211,126 @@ window.CAPSTONE_ASSIGNMENTS = Object.freeze([
   "quarter": "winter",
   "type": "gate",
   "number": 11,
-  "title": "Gate 11: End-to-End Core Build (Alpha System)",
-  "due": "2027-02-10",
-  "time": "11:59 pm",
-  "points": 25.0,
-  "tentative": true,
-  "summary": "Alpha system: one complete, real end-to-end path from input to output. It may be slow, fragile, or partly manual.",
-  "format": null,
-  "deliverables": [
-   "Live End-to-End Demo",
-   "E2E System Diagram",
-   "Integration Test Evidence",
-   "Next-Step Integration Plan"
-  ],
-  "rubric": {
-   "criteria": [
-    {
-     "name": "E2E Core Build",
-     "points": 10.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 10.0,
-       "text": "End-to-end flow is robust enough to repeat; Demonstration reveals meaningful system constraints or bottlenecks; Alpha system clearly validates the core concept; Demo communicates system behavior clearly to an external observer"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 8.0,
-       "text": "One complete end-to-end flow is demonstrated using real components; Flow goes from clear input → processing → output; Manual or human-in-the-loop steps are clearly labeled; System produces real data, behavior, or interaction"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 4.0,
-       "text": "End-to-end flow exists but is fragile or incomplete; Significant manual steps or stubs are unclear or undocumented; Output exists but is weakly connected to input"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "No complete end-to-end flow is demonstrated; System relies primarily on mock data or disconnected parts; Flow breaks before reaching a meaningful output; Demo does not reflect actual system behavior"
-      }
-     ]
-    },
-    {
-     "name": "E2E Diagram",
-     "points": 3.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 3.0,
-       "text": "Diagram clearly exposes system dependencies and failure points; Architecture supports planning and onboarding; Diagram shows strong systems thinking and realism"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 2.0,
-       "text": "Diagram accurately reflects the current system; Implemented, integrated, and stubbed subsystems are clearly distinguished; Clear start and end points of the E2E flow; Subsystem ownership is clearly labeled"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 1.0,
-       "text": "Diagram mostly reflects reality but contains gaps or ambiguity; Integration boundaries are present but unclear; Stubbed vs. implemented components are inconsistently labeled"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Diagram does not match the demonstrated system; Subsystems or integrations are mislabeled or missing; Ownership is unclear or absent"
-      }
-     ]
-    },
-    {
-     "name": "Integration Testing & Evidence",
-     "points": 10.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 10.0,
-       "text": "Integration tests reveal edge cases or failure modes; Evidence is well-instrumented and diagnostic; Testing informs design or integration priorities; Students demonstrate strong testing judgment"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 8.0,
-       "text": "Each student performs at least one meaningful integration test; Tests exercise real interfaces between subsystems; Evidence (logs, videos, screenshots, scripts) clearly demonstrates integration; Expected vs. actual behavior is documented"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 4.0,
-       "text": "Integration tests exist but are shallow or redundant; Evidence shows basic interaction with limited insight; Individual ownership of tests is weakly demonstrated"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Integration tests are missing or trivial; Evidence does not show real subsystem interaction; Individual testing contributions are unclear"
-      }
-     ]
-    },
-    {
-     "name": "Next Step Integration Plan",
-     "points": 2.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 2.0,
-       "text": "Plan strategically sequences integration to reduce risk; Anticipates testing and stabilization needs; Demonstrates readiness for beta or demo-quality system; Risks are prioritized and tied to mitigation strategies; Demonstrates insight into architectural or systemic weaknesses; Shows strong engineering honesty and foresight"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 1.5,
-       "text": "Clear plan for completing remaining subsystems; Next integration steps are explicitly identified; Validation requirements before final build are clear; Plan reflects lessons learned from the Alpha build; Known gaps, failures, and fragile components are clearly documented; Technical risks are realistic and grounded in system behavior; Demonstrates understanding of what still blocks full integration"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 1.0,
-       "text": "Plan outlines next steps but lacks prioritization or clarity; Validation steps are underspecified; Some issues are listed but weakly analyzed; Risks are acknowledged without prioritization"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Next steps are vague or unrealistic; Plan is disconnected from current system state; Issues and risks are ignored or minimized; Known failures are not documented"
-      }
-     ]
-    }
-   ],
-   "bands": ""
-  }
- },
- {
-  "id": "gate-12",
-  "course": "TECHIN 542",
-  "quarter": "winter",
-  "type": "gate",
-  "number": 12,
-  "title": "Gate 12: E2E Validation, Reliability, and Failure Analysis",
-  "due": "2027-02-17",
-  "time": "11:59 pm",
-  "points": 25.0,
-  "tentative": true,
-  "summary": "Show the end-to-end system works repeatedly under realistic conditions, and document where and why it breaks.",
-  "format": null,
-  "deliverables": [
-   "E2E Validation Scenarios",
-   "Reliability & Repeatability Test",
-   "Failure Mode & Boundary Analysis",
-   "Iteration Plan"
-  ],
-  "rubric": null
- },
- {
-  "id": "gate-13",
-  "course": "TECHIN 542",
-  "quarter": "winter",
-  "type": "gate",
-  "number": 13,
-  "title": "Gate 13: Field Validation Review (Post-Integration Usability)",
-  "due": "2027-02-17",
-  "time": "11:59 pm",
-  "points": 25.0,
-  "tentative": true,
-  "summary": "Validate the end-to-end system with domain experts, industry partners, or real users: does it make sense outside the classroom?",
-  "format": null,
-  "deliverables": [
-   "Stakeholder activities led by each team member, with video evidence",
-   "Stakeholder feedback summary",
-   "At least two evidence-backed gaps observed by each student",
-   "Risk assessment for launch / demo"
-  ],
-  "rubric": {
-   "criteria": [
-    {
-     "name": "Stakeholder Engagement",
-     "points": 8.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 8.0,
-       "text": "Student took an active or leadership role in stakeholder interaction; Demonstrated strong communication and adaptability; Engagement surfaced meaningful or unexpected feedback"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 7.0,
-       "text": "Student directly participated in at least one stakeholder interaction; Role is clearly described (e.g., led demo segment, asked questions, facilitated discussion, conducted follow-up); Engagement was appropriate and professional"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 4.0,
-       "text": "Student participated but role was limited or weakly described; Engagement lacked initiative (e.g., minimal questioning or follow-up)"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Individual participation in stakeholder interaction is unclear or undocumented; Student did not directly engage with stakeholders; Role appears passive or observational only"
-      }
-     ]
-    },
-    {
-     "name": "Stakeholder Feedback Summary",
-     "points": 6.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 6.0,
-       "text": "Feedback reveals nuanced or non-obvious insights; Patterns or tensions across stakeholders are identified; Summary could inform real product or deployment decisions"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 5.0,
-       "text": "Feedback summary clearly reflects stakeholder perspectives; Includes concrete evidence (quotes, observations, notes, reactions); Distinguishes stakeholder input from team interpretation"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 3.0,
-       "text": "Feedback is summarized but lacks specificity or context; Limited use of direct evidence (quotes, notes, examples)"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Feedback summary is vague, generic, or anecdotal; Feedback is not clearly attributable to stakeholder interaction"
-      }
-     ]
-    },
-    {
-     "name": "Gap Identification",
-     "points": 8.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 8.0,
-       "text": "Gaps reveal deep misalignments or hidden assumptions; Demonstrates strong interpretive judgment; Identifies opportunities or constraints that meaningfully affect system direction"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 7.0,
-       "text": "At least two clearly articulated gaps identified per student; Gaps are directly tied to personal stakeholder observations; Each gap is supported by quotes, notes, or specific feedback instances; Clearly explains why the gap matters"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 4.0,
-       "text": "Two gaps are identified but weakly justified; Evidence is present but loosely connected"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Fewer than two gaps identified; Gaps are generic, obvious, or not supported by evidence; Gaps appear secondhand or inferred rather than observed"
-      }
-     ]
-    },
-    {
-     "name": "Risk Assessment",
-     "points": 3.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 3.0,
-       "text": "Risks are prioritized and framed in terms of user trust or system credibility; Demonstrates foresight about failure modes in real settings; Assessment could guide decision-making for a public demo or pilot"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 2.0,
-       "text": "Clearly identifies realistic risks informed by field validation; Explains potential impact on demo or deployment; Suggests reasonable mitigation strategies or contingencies"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 1.0,
-       "text": "Some risks are identified but weakly analyzed; Mitigation strategies are vague or missing"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Risks are missing, unrealistic, or ignored; Assessment does not reflect stakeholder concerns"
-      }
-     ]
-    }
-   ],
-   "bands": ""
-  }
- },
- {
-  "id": "gate-14",
-  "course": "TECHIN 542",
-  "quarter": "winter",
-  "type": "gate",
-  "number": 14,
-  "title": "Gate 14: Evidence-Based Iteration & Refinement",
+  "title": "Gate 11: Evidence-Based Iteration and Beta Feature Freeze",
   "due": "2027-02-24",
   "time": "11:59 pm",
   "points": 25.0,
-  "tentative": true,
-  "summary": "Turn validation evidence into action: decide what to fix, mitigate, or accept, and implement at least three changes.",
+  "tentative": false,
+  "summary": "Beta feature freeze: implement evidence-based fixes, show the core workflow runs cleanly back to back, and test demo-day fallbacks.",
   "format": null,
   "deliverables": [
-   "Validation Insights Summary",
-   "Iteration Decision Matrix",
-   "Iterated System Demo",
-   "Updated System & Integration Notes",
-   "Demo Readiness Assessment"
+   "Iteration Decision Matrix & Before → After Proof",
+   "Frozen Beta Demo Rehearsal Recording",
+   "Demo-Day Fallback Playbook & Feature Freeze Sign-Off",
+   "Cycle DRI Ownership & Evidence Log"
   ],
   "rubric": {
    "criteria": [
     {
-     "name": "Validation Insights",
-     "points": 6.0,
+     "name": "Iteration Decision Matrix & Before → After Proof",
+     "points": 10.0,
      "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
+       "points": 10.0,
+       "text": "Decisions show strong trade-off reasoning; Accepted issues are well argued, not avoided; Improvements are measured and side effects or regressions are checked"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 8.0,
+       "text": "Top Gate 10 lab and field findings are consolidated into one decision table (Fix / Mitigate / Accept, change or rationale, DRI); At least 3 meaningful fixes are implemented with verifiable artifacts; Before → after comparisons (metrics, logs, revisions, or clips) show each improvement"
+      },
+      {
+       "label": "Approaching expectations",
        "points": 6.0,
-       "text": "Findings reveal non-obvious or systemic issues; Shows strong judgment in prioritizing what matters most; Demonstrates clear linkage between evidence and system-level risk or value"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 5.0,
-       "text": "Clearly presents 3–5 meaningful validation findings; Each finding is tied to a specific evidence source (user testing, logs, metrics, observations); Explains why each finding matters to system success or demo readiness"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 3.0,
-       "text": "Findings are evidence-based but weakly prioritized; Evidence is present but loosely connected to system impact"
+       "text": "Decisions are listed but weakly justified; Fewer than 3 fixes, or before → after evidence is thin"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "Findings are vague, generic, or not grounded in evidence; Evidence sources are missing or unclear; Importance of findings is not explained"
+       "text": "Matrix is missing; No fixes are implemented, or everything is deferred"
       }
      ]
     },
     {
-     "name": "Iteration Decision Matrix",
+     "name": "Frozen Beta Demo Rehearsal",
+     "points": 8.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 8.0,
+       "text": "Workflow runs smoothly and confidently; Narration makes the system's value clear to an outside audience; Baseline numbers are measured against targets"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 7.0,
+       "text": "Narrated video (2–3 min) runs the frozen core end-to-end workflow at least 2 consecutive times cleanly from start to finish; A Final Performance Baseline box reports key measured numbers ready for the poster, slides, and video; No unrelated new features or cosmetic-only changes"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 4.0,
+       "text": "Workflow runs once, or runs with failures or restarts; Baseline numbers are incomplete"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "No rehearsal recording, or the core workflow does not run end to end"
+      }
+     ]
+    },
+    {
+     "name": "Demo-Day Fallback Playbook",
      "points": 4.0,
      "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
        "points": 4.0,
-       "text": "Decisions show strong trade-off reasoning; Clear prioritization under time, scope, or technical constraints; Acceptance of issues is well-argued, not avoided; Matrix could guide real engineering or product decisions"
+       "text": "Fallbacks have been rehearsed and timed; Team clearly decided what to cut to protect the core demo"
       },
       {
        "label": "Meets expectations",
        "points": 3.0,
-       "text": "Each major finding has a clear decision (fix, mitigate, or accept); Decisions are justified based on evidence, constraints, and priorities; At least 1–2 changes are actually implemented; Evidence of implemented changes is provided (video, screenshot, log)"
+       "text": "Top 3–4 demo-day failure modes list detection or system handling, a live fallback or recovery step, and who verified it; Go / No-Go scope states what is demoed live, what is cut or shown by backup clip, and setup and reset time"
       },
       {
        "label": "Approaching expectations",
        "points": 2.0,
-       "text": "Decisions are listed but weakly justified; Changes are implemented but loosely connected to findings"
+       "text": "Failure modes are listed but fallbacks are untested or vague; Scope is unclear"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "Matrix is incomplete or missing key findings; Decisions (fix / mitigate / accept) are unjustified or arbitrary; No changes are implemented"
+       "text": "No fallback plan or feature-freeze scope"
       }
      ]
     },
     {
-     "name": "Iterated System Demo",
-     "points": 8.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 8.0,
-       "text": "Improvements materially strengthen demo readiness; Changes reduce failure modes or user confusion; Demo communicates progress clearly to an external audience"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 7.0,
-       "text": "Clear before → after comparison for key changes\nDemo focuses on the core E2E flow; Improvements increase stability, clarity, usability, or performance; Changes are visibly tied to validation findings"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 4.0,
-       "text": "Demo shows change, but impact on system behavior is modest or unclear; Connection to validation findings is weak"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Demo does not show meaningful change; Before/after comparison is unclear or missing; Improvements are cosmetic or unrelated to findings"
-      }
-     ]
-    },
-    {
-     "name": "Updated System & Integration",
-     "points": 4.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 4.0,
-       "text": "Shows strong systems thinking; Anticipates downstream effects of changes; Uses iteration to improve architectural clarity or robustness"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 3.0,
-       "text": "Clearly documents what changed in the system or integration; Identifies new constraints, trade-offs, or risks introduced or reduced; Demonstrates understanding of system-level implications"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 2.0,
-       "text": "Notes mention changes but lack technical depth; New risks or constraints are weakly articulated"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Notes are missing or purely descriptive; Changes to integration or constraints are not acknowledged"
-      }
-     ]
-    },
-    {
-     "name": "Demo Readiness Assessment",
+     "name": "DRI Ownership & Evidence Log",
      "points": 3.0,
      "description": "",
      "levels": [
       {
        "label": "Exceeds expectations",
        "points": 3.0,
-       "text": "Demonstrates strong realism and foresight; Anticipates demo failure modes and mitigations; Reflects professional demo planning practices"
+       "text": "Every deliverable links to an artifact that independently verifies the owner's work; Next-cycle priorities are concrete and sequenced against the team's critical path; Shared work on hard boundaries is split into distinct, verifiable pieces"
       },
       {
        "label": "Meets expectations",
        "points": 2.0,
-       "text": "Clearly states what is stable enough to demo; Identifies what will not be shown live and why; Includes a reasonable backup or contingency plan if relevant"
+       "text": "Every team member is a named DRI for a distinct deliverable; Each outcome is marked Done / Partial / Blocked with a one-line note; Each row links a verifiable artifact (PR, CAD revision, Figma history, log, or clip); Each row names a concrete next-cycle deliverable"
       },
       {
        "label": "Approaching expectations",
        "points": 1.0,
-       "text": "Assessment identifies stable components but lacks contingency planning; Risks are mentioned but not well scoped"
+       "text": "Table is present but some deliverables are vague or shared without clear owners; Some artifact links are missing or do not verify the claimed work"
       },
       {
        "label": "Missed expectations",
        "points": 0.0,
-       "text": "Demo readiness is unrealistic or unclear; No acknowledgment of remaining risks or limitations"
-      }
-     ]
-    }
-   ],
-   "bands": ""
-  }
- },
- {
-  "id": "gate-15",
-  "course": "TECHIN 542",
-  "quarter": "winter",
-  "type": "gate",
-  "number": 15,
-  "title": "Gate 15: Readiness & System Stability Review (Beta System)",
-  "due": "2027-03-10",
-  "time": "11:59 pm",
-  "points": 25.0,
-  "tentative": true,
-  "summary": "Beta system: stable, predictable, and demo-ready, with stability tests, failure modes, and recovery documented.",
-  "format": null,
-  "deliverables": [
-   "Stability Test Report",
-   "End-to-End Demo Recording (2–3 minutes)",
-   "Failure Mode & Recovery Documentation",
-   "Technical Risk Assessment",
-   "Demo Readiness Checklist"
-  ],
-  "rubric": {
-   "criteria": [
-    {
-     "name": "Stability Test",
-     "points": 8.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 8.0,
-       "text": "Testing reveals non-obvious instability or performance limits; Metrics establish meaningful baselines for the system; Bug triage reflects strong engineering judgment; Report could support real demo or pilot readiness decisions"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 7.0,
-       "text": "Clear stability test scenarios (normal, edge, stress); Relevant stability and performance metrics are reported; Major bugs are identified and categorized; Clear rationale for what was fixed vs. deferred"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 4.0,
-       "text": "Some stability tests are reported but limited in scope; Metrics are present but weakly justified; Bugs are listed but not well analyzed"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Stability testing is minimal or undocumented; Metrics are missing, unrealistic, or irrelevant; Bugs are not clearly identified or tracked; Fixed vs. deferred decisions are unexplained"
-      }
-     ]
-    },
-    {
-     "name": "E2E Demo Recording",
-     "points": 8.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 8.0,
-       "text": "Demo is repeatable and confident despite alpha-level polish; System behavior is predictable and well-explained; Demo communicates readiness to external stakeholders"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 7.0,
-       "text": "Demo shows a clear end-to-end core workflow; System runs successfully at least twice consecutively; Subsystem interactions are visible and understandable; Challenges or limitations are acknowledged"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 4.0,
-       "text": "Demo shows E2E flow but with fragility or gaps; Stability across consecutive runs is unclear; Subsystem interactions are weakly explained"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Demo does not show a complete end-to-end workflow; System fails or behaves inconsistently without explanation; Demo lacks clarity or coherence"
-      }
-     ]
-    },
-    {
-     "name": "Failure Mode",
-     "points": 3.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 3.0,
-       "text": "Failure modes reflect deep understanding of system risks; Recovery strategies are realistic and tested where possible; Documentation demonstrates strong system resilience thinking"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 2.0,
-       "text": "Top failure modes are clearly identified; Detection, handling, or recovery behavior is described; Fallbacks or limitations are explicitly documented"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 1.0,
-       "text": "Some failure modes are identified but weakly analyzed; Recovery strategies are vague or untested"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Failure modes are missing or trivial; Recovery behavior is not addressed; Documentation does not reflect real system behavior"
-      }
-     ]
-    },
-    {
-     "name": "Risk Assessment",
-     "points": 3.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 3.0,
-       "text": "Risk assessment shows strong foresight; Trade-offs are clearly articulated; Plans reflect realistic constraints and timelines"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 2.0,
-       "text": "Remaining technical risks are clearly identified; Likelihood and severity are reasonably assessed; Mitigation steps before final demo are outlined"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 1.0,
-       "text": "Risks are listed but weakly prioritized; Mitigation plans are vague"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Risks are ignored or minimized; Likelihood and severity are not considered"
-      }
-     ]
-    },
-    {
-     "name": "Demo Readiness",
-     "points": 3.0,
-     "description": "",
-     "levels": [
-      {
-       "label": "Exceeds expectations",
-       "points": 3.0,
-       "text": "Checklist reflects professional demo preparation; Clear backup or contingency plans are included; Team demonstrates confidence grounded in evidence"
-      },
-      {
-       "label": "Meets expectations",
-       "points": 2.0,
-       "text": "Checklist honestly assesses demo readiness; Stable vs. unstable elements are clearly distinguished; Setup, logging, and deployment needs are addressed; No unresolved demo blockers remain"
-      },
-      {
-       "label": "Approaching expectations",
-       "points": 1.0,
-       "text": "Checklist is mostly complete but optimistic; Contingencies are weak or missing"
-      },
-      {
-       "label": "Missed expectations",
-       "points": 0.0,
-       "text": "Checklist is incomplete or unrealistic; Demo blockers are ignored"
+       "text": "DRI table is missing or incomplete; Contributions cannot be verified; Next-cycle priorities are absent"
       }
      ]
     }
@@ -1783,6 +1356,172 @@ window.CAPSTONE_ASSIGNMENTS = Object.freeze([
    "Every team member presents and can explain the whole project",
    "Built system, tested under realistic conditions, with strengths and limits explained"
   ],
-  "rubric": null
+  "rubric": {
+   "criteria": [
+    {
+     "name": "Problem, User & Value",
+     "points": 15.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 15.0,
+       "text": "Story is compelling and evidence based; The value of the product is obvious to an outside audience"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 12.0,
+       "text": "Problem, target user, and value proposition are clear and grounded in research and validation evidence; The product's evolution across both quarters is explained"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 8.0,
+       "text": "Problem and user are stated but loosely supported by evidence"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "Problem, user, or value is unclear or unsupported"
+      }
+     ]
+    },
+    {
+     "name": "Built System & Technical Execution",
+     "points": 15.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 15.0,
+       "text": "System is stable and polished; Architecture and engineering decisions are explained with clear trade-offs"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 12.0,
+       "text": "The built system and its architecture are presented clearly; The core end-to-end workflow is shown working; Key engineering decisions are explained"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 8.0,
+       "text": "System is shown but incomplete or unstable; Architecture or decisions are explained superficially"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "No working system is shown, or the team cannot explain how it works"
+      }
+     ]
+    },
+    {
+     "name": "Testing & Validation Evidence",
+     "points": 15.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 15.0,
+       "text": "Evidence is rigorous and quantified against targets; Validation clearly shaped the final system"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 12.0,
+       "text": "System has been tested under realistic conditions; Performance results and field or stakeholder validation findings are reported with evidence"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 8.0,
+       "text": "Testing is limited or evidence is partial"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "Testing and validation evidence are missing"
+      }
+     ]
+    },
+    {
+     "name": "Strengths, Limits & Iteration",
+     "points": 15.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 15.0,
+       "text": "Limits and failure modes are analyzed candidly; Team shows strong judgment about what was fixed, mitigated, or accepted"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 12.0,
+       "text": "Strengths and limits of the system are explained honestly; Changes made from evidence are shown"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 8.0,
+       "text": "Limits are acknowledged only partly or vaguely"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "Limits are ignored or overstated claims are made"
+      }
+     ]
+    },
+    {
+     "name": "Launch Readiness & Next Steps",
+     "points": 15.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 15.0,
+       "text": "Next steps are concrete, prioritized, and credible for a sponsor to act on"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 12.0,
+       "text": "Readiness for handoff to the sponsor is assessed; Clear next steps for the next six months are proposed"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 8.0,
+       "text": "Next steps are generic or not tied to the current state of the system"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "No next steps or launch plan are presented"
+      }
+     ]
+    },
+    {
+     "name": "Professional Delivery & Q&A",
+     "points": 15.0,
+     "description": "",
+     "levels": [
+      {
+       "label": "Exceeds expectations",
+       "points": 15.0,
+       "text": "Presentation feels like a real industry review; Students answer questions beyond their own area with confidence and depth"
+      },
+      {
+       "label": "Meets expectations",
+       "points": 12.0,
+       "text": "All team members present in person and can explain the whole project; Presentation uses no more than 10 minutes and follows the course slide template; Questions are handled thoughtfully; Professional dress; No reading from a script"
+      },
+      {
+       "label": "Approaching expectations",
+       "points": 8.0,
+       "text": "Delivery is uneven; Some reliance on teammates or reading; Time is not well managed"
+      },
+      {
+       "label": "Missed expectations",
+       "points": 0.0,
+       "text": "Presentation is disorganized, scripted, or over time; One or more students do not meaningfully participate"
+      }
+     ]
+    }
+   ],
+   "bands": ""
+  }
  }
 ]);
