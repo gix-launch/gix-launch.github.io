@@ -2,3 +2,9 @@ ref/
 assets/headshots/
 scripts/__pycache__/
 .DS_Store
+
+# Credentials: never commit
+.env
+.env.*
+!.env.example
+secrets/

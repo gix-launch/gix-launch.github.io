@@ -17,12 +17,14 @@ folder to GitHub Pages / UW web hosting. (Don't publish `ref/` — it holds the 
 | `feedback.html?project=<project id>` | Sponsor feedback survey (name, company, 1–5 star rating, comments, questions) and the check-in windows. See **Sponsor feedback** below. |
 
 ## Updating content
-- **Gates & presentations** come from Canvas. Re-export the courses into `ref/launch I` and `ref/launch II`, then run
-  `python3 scripts/import_canvas.py` to regenerate `assets/js/assignments.js`. Only the "Gate…" and "Presentations"
+- **Gates & presentations** come from Canvas. Run `python3 scripts/import_canvas.py` to regenerate `assets/js/assignments.js`.
+  Winter (TECHIN 542) is read live from Canvas; Autumn (TECHIN 540) comes from the course export in `ref/launch I`. Only the "Gate…" and "Presentations"
   assignment groups are imported. Short sponsor-facing summaries, a few renamed titles, and cleaned-up deliverable lists live in the
   `*_OVERRIDES` dictionaries at the top of the script.
+- **Canvas token:** copy `.env.example` to `.env` and paste a token from Canvas → Account → Settings → *New Access Token*.
+  `.env` is git-ignored. Never commit or publish it. If it leaks, delete the token in Canvas and create a new one.
 - **Exports from a previous year:** set `shift_days` in `COURSES` (364 keeps weekdays) and the imported items are
-  marked *Tentative*. Both current exports are for 2026–27 (`shift_days: 0`).
+  marked *Tentative*. Both current courses are for 2026–27 (`shift_days: 0`).
 - **Projects** (`projects` in `assets/js/data.js`) were summarized from the decks in `ref/Sponsor decks` and the students from
   `ref/team_roster_final.csv`. Student-led projects have `studentLed: true` and stay out of the sponsor banner.
 - **Directory-release opt-outs:** students who have opted out of UW directory release cannot have their names posted.
@@ -88,6 +90,7 @@ Add `?today=YYYY-MM-DD` to any URL (e.g. `index.html?today=2027-02-12`) to see p
 ## Tests
 ```
 node --test tests/*.test.js
+python3 -m unittest discover tests
 ```
 
 `templates/` contains the three original design samples (A, B, C) for reference.

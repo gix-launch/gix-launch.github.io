@@ -1,8 +1,8 @@
 """Draft rubrics for Winter 2027 (TECHIN 542), written from the assignment instructions.
 
-The Winter 2027 Canvas export has no rubrics that match the new Gates 7-11, so these are used instead of
-anything attached in Canvas. They follow the Launch II format: four performance levels per criterion, each
-level a ";"-separated list, and criterion points that add up to the assignment's points.
+The Winter 2027 Canvas course has no rubrics attached to Gates 7-11 or the presentations, so these are used
+instead. They override anything attached in Canvas and follow the Launch II format: four performance levels per
+criterion, each level a ";"-separated list, and criterion points that add up to the assignment's points.
 Replace an entry (or delete it to fall back to the Canvas rubric) once the final rubric is published.
 """
 

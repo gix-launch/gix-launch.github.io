@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Import gates and presentations from Canvas course exports into assets/js/assignments.js.
+"""Import gates and presentations from Canvas into assets/js/assignments.js.
 
 Usage (from the repo root):
     python3 scripts/import_canvas.py
 
-Only assignments in the "Gate..." and "Presentations" assignment groups are imported.
+Courses with a `canvas_id` are read live from Canvas (needs a token in .env, see .env.example); the others come
+from the course export in `folder`. Only assignments in the "Gate..." and "Presentations" assignment groups are imported.
 Peer evaluations, status reports, budgets, surveys, etc. are ignored.
 """
 import glob
@@ -17,17 +18,18 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+from canvas_api import CanvasError, fetch_groups, to_records
 from draft_rubrics import DRAFT_RUBRICS
 
 NS = {"c": "http://canvas.instructure.com/xsd/cccv1p0"}
 PACIFIC = ZoneInfo("America/Los_Angeles")
 OUT_PATH = "assets/js/assignments.js"
 
-# Each export: folder, course code, quarter id, and a day shift for exports from a previous year
-# (e.g. 364 days = 52 weeks keeps weekdays). Both exports are for 2026–27, so no shift.
+# Each course: export folder or live Canvas course id, course code, quarter id, and a day shift for exports from a previous year
+# (e.g. 364 days = 52 weeks keeps weekdays). Both courses are for 2026–27, so no shift.
 COURSES = [
     {"folder": "ref/launch I", "course": "TECHIN 540", "quarter": "autumn", "shift_days": 0},
-    {"folder": "ref/launch II", "course": "TECHIN 542", "quarter": "winter", "shift_days": 0},
+    {"canvas_id": 1971584, "course": "TECHIN 542", "quarter": "winter", "shift_days": 0},
 ]
 
 # Short, sponsor-facing summaries where the export has no single "dominant question".
@@ -181,25 +183,37 @@ def to_pacific(due_utc: str, shift_days: int) -> datetime:
     return dt + timedelta(days=shift_days)
 
 
-def import_course(cfg: dict) -> list[dict]:
-    folder = cfg["folder"]
+def export_records(folder: str) -> list[dict]:
+    """Assignments from an unzipped Canvas course export, in the same shape as canvas_api.to_records."""
     groups = {g.get("identifier"): html.unescape(text_of(g, "title")).strip()
               for g in ET.parse(f"{folder}/course_settings/assignment_groups.xml").getroot()}
     rubrics = canvas_rubrics(folder)
-    out = []
+    records = []
     for settings in glob.glob(f"{folder}/*/assignment_settings.xml"):
         root = ET.parse(settings).getroot()
-        group = groups.get(text_of(root, "assignment_group_identifierref"), "")
-        if text_of(root, "workflow_state") != "published":
+        pages = glob.glob(os.path.join(os.path.dirname(settings), "*.html"))
+        records.append({
+            "group": groups.get(text_of(root, "assignment_group_identifierref"), ""),
+            "title": text_of(root, "title"),
+            "published": text_of(root, "workflow_state") == "published",
+            "due_at": text_of(root, "due_at"),
+            "points": float(text_of(root, "points_possible") or 0),
+            "body": open(pages[0], encoding="utf-8").read() if pages else "",
+            "rubric": rubrics.get(text_of(root, "rubric_identifierref")),
+        })
+    return records
+
+
+def import_course(cfg: dict) -> list[dict]:
+    records = to_records(fetch_groups(cfg["canvas_id"])) if "canvas_id" in cfg else export_records(cfg["folder"])
+    out = []
+    for record in records:
+        group, body, due_raw = record["group"], record["body"], record["due_at"]
+        if not record["published"] or not due_raw:
             continue
         if not (group.startswith("Gate") or group == "Presentations"):
             continue
-        due_raw = text_of(root, "due_at")
-        if not due_raw:
-            continue
-        pages = glob.glob(os.path.join(os.path.dirname(settings), "*.html"))
-        body = open(pages[0], encoding="utf-8").read() if pages else ""
-        title = nice_title(text_of(root, "title"))
+        title = nice_title(record["title"])
         is_gate = group.startswith("Gate")
         gate_no = re.match(r"Gate (\d+)", title, re.I)
         key = f"gate {gate_no.group(1)}" if is_gate and gate_no else f"{cfg['course']} {title.lower()}"
@@ -207,7 +221,7 @@ def import_course(cfg: dict) -> list[dict]:
         if key in DRAFT_RUBRICS:  # written from the instructions; replaces any rubric attached in Canvas
             rubric = {"criteria": DRAFT_RUBRICS[key], "bands": ""}
         else:
-            rubric = rubrics.get(text_of(root, "rubric_identifierref")) or extract_table_rubric(body)
+            rubric = record["rubric"] or extract_table_rubric(body)
         out.append({
             "id": ("gate-" + gate_no.group(1)) if is_gate and gate_no else re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-"),
             "course": cfg["course"],
@@ -218,7 +232,7 @@ def import_course(cfg: dict) -> list[dict]:
             "due": PRESENTATION_SCHEDULE[key][0] if key in PRESENTATION_SCHEDULE else due.strftime("%Y-%m-%d"),
             "time": PRESENTATION_SCHEDULE[key][1] if key in PRESENTATION_SCHEDULE
             else (None if not is_gate else due.strftime("%-I:%M %p").lower()),
-            "points": float(text_of(root, "points_possible") or 0),
+            "points": record["points"],
             "tentative": cfg["shift_days"] != 0,
             "summary": SUMMARY_OVERRIDES.get(key) or extract_summary(body),
             "format": FORMAT_OVERRIDES.get(key),
@@ -229,9 +243,14 @@ def import_course(cfg: dict) -> list[dict]:
 
 
 def main() -> None:
-    if not all(os.path.isdir(c["folder"]) for c in COURSES):
-        sys.exit("Run from the repo root; expected Canvas exports in ref/launch I and ref/launch II.")
-    items = sorted((a for c in COURSES for a in import_course(c)), key=lambda a: (a["due"], a["type"], a["number"] or 0))
+    missing_exports = [c["folder"] for c in COURSES if "folder" in c and not os.path.isdir(c["folder"])]
+    if missing_exports:
+        sys.exit(f"Run from the repo root; missing Canvas exports: {', '.join(missing_exports)}.")
+    try:
+        imported = [a for c in COURSES for a in import_course(c)]
+    except CanvasError as e:
+        sys.exit(str(e))
+    items = sorted(imported, key=lambda a: (a["due"], a["type"], a["number"] or 0))
     mismatched = [f'{a["title"]} ({sum(c["points"] for c in a["rubric"]["criteria"])} of {a["points"]})'
                   for a in items if a["rubric"] and a["rubric"]["criteria"][0].get("levels")
                   and sum(c["points"] for c in a["rubric"]["criteria"]) != a["points"]]
@@ -240,7 +259,7 @@ def main() -> None:
     missing = [a["title"] for a in items if not a["summary"]]
     if missing:
         print("Warning: no summary for:", ", ".join(missing), file=sys.stderr)
-    header = "// GENERATED by scripts/import_canvas.py from the Canvas exports in ref/. Do not edit by hand.\n"
+    header = "// GENERATED by scripts/import_canvas.py from Canvas. Do not edit by hand.\n"
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         f.write(header + "window.CAPSTONE_ASSIGNMENTS = Object.freeze(" + json.dumps(items, indent=1, ensure_ascii=False) + ");\n")
     print(f"Wrote {len(items)} assignments to {OUT_PATH}")
