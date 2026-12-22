@@ -42,13 +42,6 @@
   </section>
 
   <section>
-    <div class="eyebrow" id="alpha-kicker"></div>
-    <h2>What to expect from the first complete prototype</h2>
-    <p class="note" id="alpha-lead"></p>
-    <div class="cards two" id="alpha"></div>
-  </section>
-
-  <section>
     <h2>Confidential information and AI</h2>
     <ul class="rows" id="confidentiality"></ul>
   </section>
@@ -60,10 +53,10 @@
 <script src="assets/js/layout.js"></script>
 <script>
   (function () {
-    const { D, U, assignmentById, weekHref } = window.Site;
+    const { D, U } = window.Site;
     const $ = (id) => document.getElementById(id);
     const rows = (list) => list.map((r) => `<li><h3>${U.esc(r.title)}</h3><p>${U.esc(r.text)}</p></li>`).join("");
-    const cards = (list, cls) => list.map((c, i) => `<article class="card accent ${cls ? cls(i) : ""}"><h3>${U.esc(c.title)}</h3><p>${U.esc(c.text)}</p></article>`).join("");
+    const cards = (list) => list.map((c) => `<article class="card accent"><h3>${U.esc(c.title)}</h3><p>${U.esc(c.text)}</p></article>`).join("");
 
     $("lede").textContent = `${D.tagline} ${D.courseLine}, ${D.dates}.`;
     $("outcomes").innerHTML = cards(D.outcomes);
@@ -72,18 +65,11 @@
     $("learning").innerHTML = rows(D.learning);
     $("confidentiality").innerHTML = rows(D.confidentiality);
 
-    const gate = assignmentById(D.alphaDemo.gate);
-    $("alpha-kicker").innerHTML = gate
-      ? `Working-system demo · <a href="${weekHref(gate.due, gate.id)}">Gate ${gate.number}</a> · ${U.fmtDate(gate.due, { month: "short", day: "numeric", year: "numeric" })}${gate.tentative ? " (tentative)" : ""}`
-      : "Working-system demo";
-    $("alpha-lead").textContent = D.alphaDemo.lead;
-
     const short = (iso) => U.fmtDate(iso, { month: "short", day: "numeric" });
     const windows = (D.feedback && D.feedback.windows) || [];
     $("windows-note").innerHTML = windows.length
       ? `<b>Feedback check-ins:</b> ${windows.map((w) => `${U.esc(w.label)} (${short(w.opens)} – ${short(w.closes)}${w.tentative ? ", tentative" : ""})`).join("; ")}. <a href="feedback.html">Open the feedback form</a>.`
       : `Feedback check-in dates will be posted here. <a href="feedback.html">Open the feedback form</a>.`;
-    $("alpha").innerHTML = cards(D.alphaDemo.points, (i) => (i === 1 ? "gold" : ""));
   })();
 </script>
 </body>

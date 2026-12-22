@@ -37,20 +37,15 @@ window.CAPSTONE = Object.freeze({
   ],
 
   // Sponsor calendar. `assignment` links to a gate or presentation id in assignments.js. `time` (optional) is shown as written, in PT.
+  // Keep this light for sponsors: presentations only, never gates. Only the Final Launch Showcase is required.
   // `sponsor` is the attendance expectation: "Optional", "Encouraged", or "Required" (the Final Launch Showcase).
   milestones: [
     { date: "2026-11-12", title: "Autumn mid-term review", assignment: "techin-540-mid-term-presentation", sponsor: "Optional",
       detail: "Teams present the problem, user, and market, plus their research plan in progress." },
     { date: "2026-12-14", time: "10:30 am – 2 pm", title: "End of Autumn Quarter Presentation", assignment: "techin-540-final-presentation", sponsor: "Optional",
       detail: "Research findings, the MVP definition, and the launch strategy, discussed with instructors and sponsors. Sponsors may join virtually; the presentation schedule is coming soon." },
-    { date: "2027-01-13", title: "Architecture review", assignment: "gate-7", sponsor: "Optional",
-      detail: "System and interface map, plus a first working proof: a thin end-to-end walking skeleton or high-risk technical spikes." },
     { date: "2027-02-04", title: "Winter mid-quarter review", assignment: "techin-542-mid-quarter-presentation", sponsor: "Optional",
       detail: "Architecture, the first working proof, and critical interface integration, with a live demo and poster." },
-    { date: "2027-02-10", title: "Working-system demo", assignment: "gate-9", sponsor: "Optional",
-      detail: "Alpha system: one complete path from input to output, with the components working together." },
-    { date: "2027-02-17", title: "Field validation", assignment: "gate-10", sponsor: "Optional",
-      detail: "Teams stress-test the system and validate it with real users or stakeholders outside the classroom." },
     // `demoDay: true` drives the countdown on the Overview page.
     { date: "2027-03-16", title: "Final Launch Showcase", assignment: "techin-542-final-presentation", sponsor: "Required", demoDay: true,
       detail: "Final industry-style review, followed by the transfer of project deliverables to the sponsor: the project archive and six-month launch plan." },
@@ -88,7 +83,7 @@ window.CAPSTONE = Object.freeze({
     { title: "Meet weekly", text: "Plan for about one hour each week across both quarters, in person or remote. The team prepares the agenda and leads the discussion." },
     { title: "Help the team access resources", text: "Connect students with relevant people, data, sites, or equipment, as needed." },
     { title: "Guide decisions early", text: "Clarify priorities and constraints, and flag concerns while the team has time to adjust." },
-    { title: "Join the Final Launch Showcase", text: "Sponsor attendance at the Final Launch Showcase is required. Other reviews and demos are optional." },
+    { title: "Join the Final Launch Showcase", text: "Sponsor attendance at the Final Launch Showcase is required. It is the only review we ask you to attend; the earlier presentations are optional." },
   ],
 
   communication: [
@@ -96,15 +91,6 @@ window.CAPSTONE = Object.freeze({
     { title: "Choose a platform together", text: "The team and sponsor decide which communication tools and channels work best for them." },
     { title: "Share feedback with the program", text: "Twice per quarter, sponsors have a channel to tell the program how the students are performing." },
   ],
-
-  alphaDemo: {
-    gate: "gate-9",
-    lead: "The team demonstrates one complete path from input to output, with the components working together.",
-    points: [
-      { title: "Early, testable work", text: "This alpha version may be slow, fragile, or partly manual. Manual steps must be identified. It is not expected to be polished or production-ready." },
-      { title: "Feedback before final testing", text: "Your input helps the team address technical and usability concerns before field validation and the final iteration." },
-    ],
-  },
 
   confidentiality: [
     { title: "Proprietary material", text: "Students may not upload or paste your proprietary information, data, source code, or intellectual property into external AI tools without your written permission." },
@@ -125,7 +111,7 @@ window.CAPSTONE = Object.freeze({
       "Connect the team with people, data, sites, or equipment as needed.",
       "Clarify priorities and constraints, and flag concerns early.",
       "Share feedback with the program twice per quarter, or any time something comes up.",
-      "Join the Final Launch Showcase; other reviews are optional.",
+      "Join the Final Launch Showcase, the only required review. Earlier presentations are optional.",
     ],
   },
 

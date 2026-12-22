@@ -24,6 +24,13 @@ test("exactly one milestone is demo day and it requires sponsors", () => {
   assert.equal(demo[0].sponsor, "Required");
 });
 
+test("sponsors are asked to review presentations only, and only the showcase is required", () => {
+  for (const m of D.milestones) {
+    assert.doesNotMatch(m.assignment, /^gate-/, `${m.title} is a gate`);
+    assert.equal(m.sponsor, m.demoDay ? "Required" : "Optional", m.title);
+  }
+});
+
 test("demo day settings have valid times and a non-empty agenda", () => {
   const d = D.demoDay;
   assert.ok(d, "demoDay is set");

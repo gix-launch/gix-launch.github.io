@@ -10,6 +10,7 @@
   const at = (iso) => U.timelineFraction(WEEKS, iso);
   const short = (iso) => U.fmtDate(iso, { month: "short", day: "numeric" });
   const quarterOf = (id) => D.quarters.find((q) => q.id === id);
+  const sponsorLabel = (review) => (review.sponsor === "Optional" ? "Sponsors optional" : "Sponsor review");
   const reviewFor = (a) => D.milestones.find((m) => m.assignment === a.id) || null;
 
   // A gate's work period runs from the day after the previous gate in its quarter (or the quarter start) to its due date.
@@ -34,7 +35,7 @@
   function row(a) {
     const status = assignmentStatus(a);
     const review = reviewFor(a);
-    const sponsorTag = review ? `<span class="g-sponsor" title="${U.esc(review.title)} · sponsors ${U.esc(review.sponsor.toLowerCase())}">Sponsor review</span>` : "";
+    const sponsorTag = review ? `<span class="g-sponsor" title="${U.esc(review.title)} · sponsors ${U.esc(review.sponsor.toLowerCase())}">${sponsorLabel(review)}</span>` : "";
     const tip = `${a.title} · ${a.type === "gate" ? `due ${short(a.due)}` : short(a.due)} · ${STATUS_LABEL[status]}${a.tentative ? " (tentative)" : ""}`;
     return `<a class="g-row ${status}${a.tentative ? " tentative" : ""}" href="${weekHref(a.due, a.id)}" title="${U.esc(tip)}">
       <span class="g-label"><span class="g-name">${label(a)}</span>${sponsorTag}${status === "next" ? '<span class="pill next">Up next</span>' : ""}</span>
@@ -66,6 +67,6 @@
     <div class="g-legend">
       <span><i class="g-bar done"></i>Complete</span><span><i class="g-bar next"></i>Up next</span>
       <span><i class="g-bar upcoming"></i>Upcoming</span>${D.assignments.some((a) => a.tentative) ? '<span><i class="g-bar tentative"></i>Tentative date</span>' : ""}
-      <span><i class="g-diamond"></i>Presentation</span><span class="g-sponsor">Sponsor review</span>
+      <span><i class="g-diamond"></i>Presentation</span>
     </div>`;
 })();

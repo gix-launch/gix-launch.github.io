@@ -10,7 +10,7 @@ folder to GitHub Pages / UW web hosting. (Don't publish `ref/` — it holds the 
 | `index.html` | Overview + current progress (this week, gates passed, timeline), Spirit of Launch projects (two-quarter journey), Schedule (Gantt chart of all gates and presentations), color-coded expectations, Project overview cards, sponsor thank-you, "Interested in sponsoring a project?" contact (Katelin Cannon) |
 | `week.html?id=winter-2` | One page per week: sponsor reviews, gates/presentations due, deliverables, and full rubric. Reached from the **Weeks** menu. |
 | `gates.html` | All 11 gates and 4 presentations by quarter. Passed items are greyed out and the next one is highlighted. |
-| `sponsors.html` | Sponsor guide: outcomes, sponsor role, communication (with feedback check-in dates), alpha-demo expectations, confidentiality & AI |
+| `sponsors.html` | Sponsor guide: outcomes, sponsor role, communication (with feedback check-in dates), confidentiality & AI |
 | `demo.html` | Final Launch Showcase: date, time and location, agenda, "Add to calendar" (.ics download and Google Calendar link), guest note, and the teams presenting by track |
 | `projects.html` / `project.html?id=<project id>` | Project cards (filter by track and sponsor; filters are kept in the URL, e.g. `projects.html?track=robotics&sponsor=student-led`) → team page with student photos |
 | `contact.html` | Who to contact by topic (course & academics, teams & students, sponsorship) + message form (opens an email draft) |
@@ -34,7 +34,8 @@ folder to GitHub Pages / UW web hosting. (Don't publish `ref/` — it holds the 
 - **Final Launch Showcase** (`demoDay` in `data.js`): set `start`/`end` (24-hour local time) once the time is known, otherwise the
   calendar entry is all-day; add `location`/`address` and an optional `rsvp` link. The date itself is the milestone
   marked `demoDay: true`. The calendar file is generated in the browser, so nothing needs a server.
-- **Sponsor attendance** on each milestone is `"Optional"`, `"Encouraged"`, or `"Required"` (`tests/site-data.test.js`).
+- **Sponsor attendance** on each milestone is `"Optional"`, `"Encouraged"`, or `"Required"`. List presentations only,
+  not gates; the Final Launch Showcase is the only required one (`tests/site-data.test.js`).
 - **Feedback check-in windows** (`feedback.windows` in `data.js`) are shown on the feedback page and in the sponsor guide.
   They are proposed dates following each review; adjust them to match when you actually send the request.
 - **Past cohorts** (`alumni` in `data.js`): add `outcomes` (cohort, sponsor, title, text, optional link) and
